@@ -6,7 +6,7 @@ if(all.length!==1000||new Set(all.map(x=>x.title)).size!==1000)throw Error('Cata
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||'{}');return{done:Array.isArray(x.done)?x.done.filter(n=>Number.isInteger(n)&&n>0&&n<=1000):[],saved:Array.isArray(x.saved)?x.saved.filter(n=>Number.isInteger(n)&&n>0&&n<=1000):[]}}catch(_){return{done:[],saved:[]}}}
 let s=typeof localStorage!=='undefined'?load():{done:[],saved:[]};function save(){try{localStorage.setItem(STORE,JSON.stringify(s));return true}catch(_){return false}}
-function search(q='',c='all',n=100){q=String(q).toLocaleLowerCase('vi').trim();return all.filter(m=>(c==='all'||m.category===c)&&(!q||(m.title+' '+m.desc+' '+m.steps.join(' ')).toLocaleLowerCase('vi').includes(q)).slice(0,Math.min(250,Math.max(1,Number(n)||100)))}
+function search(q='',c='all',n=100){q=String(q).toLocaleLowerCase('vi').trim();return all.filter(m=>(c==='all'||m.category===c)&&(!q||(m.title+' '+m.desc+' '+m.steps.join(' ')).toLocaleLowerCase('vi').includes(q))).slice(0,Math.min(250,Math.max(1,Number(n)||100)))}
 function get(id){return all.find(m=>m.id===Number(id))||null}
 function toggle(id,k){id=Number(id);if(!Number.isInteger(id)||id<1||id>1000||!['done','saved'].includes(k))return false;s[k]=s[k].includes(id)?s[k].filter(x=>x!==id):s[k].concat(id);save();return s[k].includes(id)}
 function stats(){return{total:1000,tactics:25,topics:40,done:s.done.length,saved:s.saved.length}}
