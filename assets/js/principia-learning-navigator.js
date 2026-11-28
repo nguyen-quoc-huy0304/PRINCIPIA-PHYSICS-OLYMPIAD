@@ -146,12 +146,18 @@
       return evidence.attempts && evidence.mastery < 85 && Date.now() - (state.evidence[topic.id].updatedAt || 0) >= DAY;
     }).sort((a,b) => evidenceFor(a.id).mastery - evidenceFor(b.id).mastery);
     const picks = [...new Set([recommendation.topic, ...due, ...TOPICS.filter(topic => !evidenceFor(topic.id).attempts)])].slice(0,3);
-    const allocations = goal >= 45 ? [Math.round(goal * .5), Math.round(goal * .3), goal - Math.round(goal * .8)] : [Math.round(goal * .6), goal - Math.round(goal * .6)];
-    return picks.slice(0,allocations.length).map((topic,index) => ({
-      topicId:topic.id, title:topic.name, minutes:allocations[index],
-      task:index === 0 ? 'Học lại điểm cốt lõi và tự giải thích' : index === 1 ? 'Làm bài tập truy xuất không xem lời giải' : 'Giải một bài vận dụng khác ngữ cảnh',
-      check:'Tự làm được và giải thích được vì sao từng bước hợp lệ'
-    }));
+    const selected = picks.slice(0, Math.min(picks.length, goal >= 45 ? 3 : 2));
+    const weights = selected.length === 1 ? [1] : selected.length === 2 ? [.6, .4] : [.5, .3, .2];
+    let remaining = goal;
+    return selected.map((topic,index) => {
+      const minutes = index === selected.length - 1 ? remaining : Math.round(goal * weights[index]);
+      remaining -= minutes;
+      return {
+        topicId:topic.id, title:topic.name, minutes,
+        task:index === 0 ? 'Học lại điểm cốt lõi và tự giải thích' : index === 1 ? 'Làm bài tập truy xuất không xem lời giải' : 'Giải một bài vận dụng khác ngữ cảnh',
+        check:'Tự làm được và giải thích được vì sao từng bước hợp lệ'
+      };
+    });
   }
   function profile() {
     const evidence = TOPICS.map(topic => ({ id:topic.id, name:topic.name, ...evidenceFor(topic.id) }));
