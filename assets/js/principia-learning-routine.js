@@ -1,7 +1,8 @@
 /* PRINCIPIA — evidence-informed learning routine & curiosity loop. */
 (() => {
   'use strict';
-  if (window.PrincipiaLearningRoutine) return;
+  const host = typeof window !== 'undefined' ? window : globalThis;
+  if (host.PrincipiaLearningRoutine) return;
   const STORE = 'principia_learning_routine_v1';
   const MAX_HISTORY = 60;
   const METHODS = Object.freeze([
@@ -58,7 +59,7 @@
   function inject(){ if(document.getElementById('principiaLearningRoutineEntry'))return true; const anchor=document.getElementById('principiaLearningNavigatorEntry')||document.getElementById('principiaProMasteryEntry')||document.querySelector('button[onclick="principiaStudyMethods()"]'); if(!anchor?.parentElement)return false; const b=document.createElement('button'); b.id='principiaLearningRoutineEntry'; b.type='button'; b.className=anchor.className; b.textContent='🧠 Quy trình học khoa học'; b.addEventListener('click',open); anchor.parentElement.appendChild(b); return true; }
   function boot(){ inject(); const observer=new MutationObserver(inject); observer.observe(document.body,{childList:true,subtree:true}); }
   const api=Object.freeze({methods:()=>METHODS.map(m=>({...m,steps:[...m.steps]})),stages:()=>STAGES.map(s=>({...s})),routine,summary,saveQuestion,completeSession,toggleMethod,open,close});
-  window.PrincipiaLearningRoutine=api;
+  host.PrincipiaLearningRoutine=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
 })();
