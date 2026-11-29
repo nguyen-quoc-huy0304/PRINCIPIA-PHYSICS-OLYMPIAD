@@ -38,3 +38,12 @@ The full upstream Apache-2.0 license text is preserved in `third_party/licenses/
 - License: MIT; upstream copyright and permission notice are preserved at `vendor/bn-lab-simulations/LICENSE`.
 - Source files are preserved under `vendor/bn-lab-simulations/src/`; PRINCIPIA's adapter is `assets/js/principia-open-physics-lab.js`.
 - The upstream third-party fluid solver attribution and MIT notice are preserved at `vendor/bn-lab-simulations/THIRD_PARTY_NOTICES.md`.
+
+## Physics Playground (vendored application)
+
+- Component: seven interactive physics laboratories with 2D and 3D rendering, live telemetry, charts, measurements, and formula-linked simulations.
+- Upstream: https://github.com/dnoice/physics-playground
+- Pinned upstream commit: d04b4f99edc67f3eee0b0f6a760f332922b0cc81
+- License: Apache License 2.0; complete upstream license preserved at `labs/physics-playground/LICENSE`.
+- Application source, CSS, JavaScript modules, KaTeX assets, fonts, and upstream third-party register are preserved under `labs/physics-playground/`.
+- PRINCIPIA opens the application on demand through `assets/js/principia-physics-playground-launcher.js`; the separate iframe avoids initializing the 3D renderer until requested.
