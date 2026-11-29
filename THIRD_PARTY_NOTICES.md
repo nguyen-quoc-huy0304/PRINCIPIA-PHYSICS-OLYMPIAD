@@ -30,3 +30,11 @@ The full upstream Apache-2.0 license text is preserved in `third_party/licenses/
 - License: MIT, as identified by the upstream Uiverse component listing.
 - PRINCIPIA retains source attribution in the stylesheet header. The adapter applies the visual interaction to existing primary-action buttons without replacing their labels, event handlers, or DOM structure.
 
+
+## BN Lab Simulations (vendored source)
+
+- Component: 40 browser-based physics and mathematics experiments and their Canvas/WebGL runtime.
+- Upstream: https://github.com/4mser/bn-lab-simulations
+- License: MIT; upstream copyright and permission notice are preserved at `vendor/bn-lab-simulations/LICENSE`.
+- Source files are preserved under `vendor/bn-lab-simulations/src/`; PRINCIPIA's adapter is `assets/js/principia-open-physics-lab.js`.
+- The upstream third-party fluid solver attribution and MIT notice are preserved at `vendor/bn-lab-simulations/THIRD_PARTY_NOTICES.md`.
