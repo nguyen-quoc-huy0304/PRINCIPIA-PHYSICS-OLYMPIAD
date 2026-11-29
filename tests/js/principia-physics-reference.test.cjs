@@ -36,3 +36,28 @@ test('expanded physics formula catalog contains 153 unique, fully documented ent
     assert.ok(row[0]&&row[1]&&row[3]&&row[4]&&row[5]&&row[6]);
   }
 });
+
+test('advanced formula supplement has 123 unique documented equations and is loaded first',()=>{
+  const advanced=fs.readFileSync('assets/js/principia-advanced-formulas.js','utf8');
+  const match=advanced.match(/window\\.PrincipiaAdvancedFormulaRows = (\\[[\\s\\S]*\\]);/);
+  assert.ok(match,'advanced formula data is exported');
+  const rows=JSON.parse(match[1]);
+  assert.equal(rows.length,123);
+  assert.equal(new Set(rows.map(row=>row[0])).size,rows.length);
+  for(const row of rows){
+    assert.equal(row.length,7);
+    for(const field of row) assert.equal(typeof field,'string');
+    assert.ok(row.every(Boolean));
+  }
+  const html=fs.readFileSync('index.html','utf8');
+  assert.ok(html.indexOf('principia-advanced-formulas.js') < html.indexOf('principia-physics-reference.js'));
+});
+
+test('complete formula catalog combines base, expanded and advanced rows without duplicate IDs',()=>{
+  const advanced=fs.readFileSync('assets/js/principia-advanced-formulas.js','utf8');
+  const rows=JSON.parse(advanced.match(/window\\.PrincipiaAdvancedFormulaRows = (\\[[\\s\\S]*\\]);/)[1]);
+  assert.match(src,/\.\.\.expandedFormulas,\.\.\.advancedFormulas/);
+  assert.match(src,/const advancedFormulas = Array\.isArray\(window\.PrincipiaAdvancedFormulaRows\)/);
+  assert.match(src,/384 công thức/);
+  assert.equal(new Set(rows.map(row=>row[0])).size,123);
+});
