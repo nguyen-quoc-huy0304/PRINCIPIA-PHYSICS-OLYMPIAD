@@ -1,0 +1,43 @@
+/* BN Lab Simulations — default look for the controls panel.
+   Optional: every class is stable, so you can skip this file and style your own.
+   Tune it with the custom properties below. */
+
+.bnlab-controls {
+  --bnlab-fg: currentColor;
+  --bnlab-muted: color-mix(in srgb, currentColor 55%, transparent);
+  --bnlab-line: color-mix(in srgb, currentColor 18%, transparent);
+  --bnlab-accent: currentColor;
+  --bnlab-font: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  display: grid;
+  gap: 10px 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: center;
+  font: 12px/1.4 var(--bnlab-font);
+  color: var(--bnlab-fg);
+}
+.bnlab-ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'label value' 'range range';
+  gap: 6px 10px;
+  min-width: 0;
+}
+.bnlab-ctl-label { grid-area: label; color: var(--bnlab-muted); letter-spacing: .04em; }
+.bnlab-ctl-value { grid-area: value; font-variant-numeric: tabular-nums; }
+.bnlab-ctl input[type='range'] {
+  grid-area: range;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--bnlab-accent);
+}
+.bnlab-reset {
+  justify-self: start;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--bnlab-line);
+  padding: 8px 14px;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.bnlab-reset:hover { border-color: var(--bnlab-muted); }
