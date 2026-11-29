@@ -1,0 +1,6 @@
+{
+  "name": "principia-vendored-bn-lab",
+  "private": true,
+  "type": "module",
+  "license": "MIT"
+}
