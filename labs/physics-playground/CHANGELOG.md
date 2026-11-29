@@ -1,0 +1,2324 @@
+<!--
+✒ Metadata
+    - Title: Changelog (digiSpace Edition - v2.19)
+    - File Name: CHANGELOG.md
+    - Relative Path: CHANGELOG.md
+    - Artifact Type: docs
+    - Version: 2.19.0
+    - Date: 11/17/2026
+    - Update: Tuesday, November 17, 2026
+    - Author: Dennis 'dendogg' Smaltz
+    - A.I. Acknowledgement: Anthropic - Claude Opus 5.5
+    - Signature: ︻デ═─── ✦ ✦ ✦ | Aim Twice, Shoot Once!
+
+✒ Changelog:
+    - 2.19.0 (11/17/2026) [dendogg + Anthropic - Claude Opus 5.5] — Release
+      2.19.0: easier selection (a Select tool, an objects list in Inspect,
+      orbit-line picking), one timeline with capture beside it, drag handles,
+      and a duplication sweep with honest tab marks.
+    - 2.18.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Release
+      2.18.0: planets that take their climate from their stars, Insights that
+      narrate the run, one Settings dialog, and a director's camera for
+      recordings.
+    - 2.17.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Release
+      2.17.0: every lab's dataset stands on its own.
+    - 2.16.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Release
+      2.16.0: self-describing datasets, Gravity's context columns, tracks that
+      keep the whole run, readable README badges and a contents table. Clips
+      that never freeze, and the engine's release beside the name.
+    - 2.15.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Release
+      2.15.0: the world pass, the whole-machine graphics tiers and Pluto's
+      orbit. The Library, restructured.
+    - 2.14.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.14.0 release. With the Star system's moon fix.
+    - 2.13.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.13.0 release. With the community documents.
+    - 2.12.0 (11/16/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.12.0 release.
+    - 2.11.0 (11/14/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.11.0 release.
+    - 2.10.0 (11/14/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.10.0 release.
+    - 2.9.0 (11/14/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.9.0 release.
+    - 2.8.0 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.8.0 release.
+    - 2.7.0 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.7.0 release.
+    - 2.6.0 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.6.0 release.
+    - 2.5.0 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.5.0 release.
+    - 2.4.1 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.4.1 release.
+    - 2.4.0 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.4.0 release.
+    - 2.3.1 (11/10/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.3.1 release.
+    - 2.3.0 (11/09/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.3.0 release.
+    - 2.2.0 (11/09/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.2.0 release and the navigation line shared with the other
+      documents.
+    - 2.1.0 (11/06/2026) [dendogg + Anthropic - Claude Opus 5.5] — Added the
+      2.1.0 release.
+    - 2.0.0 (11/05/2026) [dendogg + Anthropic - Claude Opus 5.5] — Created
+      for v2.0 on Dennis's direction: the changelog companion the shipped
+      headers point to.
+
+✒ Description:
+    Complete release history, newest first. Browser-delivered files keep
+    only their latest entries in their headers and point here.
+
+✒ Key Features:
+    - Every entry in full, with the reasoning behind it.
+    - v1.0 to v1.3 entries moved verbatim from the single-file header.
+    - Release 2.0.0 broken down by structure, layout, features and fixes.
+
+✒ Other Important Information:
+    - Dependencies: none
+    - Compatible platforms: Any Markdown viewer
+---------
+-->
+# Changelog
+
+[README](README.md) ✦ [Architecture](ARCHITECTURE.md) ✦ **Changelog** ✦
+[Third-party](vendor/VENDOR.md) ✦ [Live lab](https://dnoice.github.io/physics-playground/)
+
+The complete release history of the physics playground. Browser-delivered
+files carry only their latest entries in their headers; every entry lives
+here in full, newest first.
+
+## 2.19.0 (11/17/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+On Dennis's call for a thorough duplication sweep, and for easier ways to
+pick things out of a busy run. Selecting a body meant pausing the run, or
+clicking fast and hoping, and a missed click could drop a brown dwarf into
+the middle of an epic run. He also asked for:
+
+- the capture buttons beside the timeline;
+- drag handles on the panels;
+- the tilted-orbit markers under Display;
+- an Insights light that means something;
+- stage readings that no longer look like buttons.
+
+Four areas were built side by side, reviewed independently, fixed and
+merged.
+
+### Selecting things
+
+- **The root cause of missed clicks is fixed.** A click in Gravity now
+  counts where the bodies were when you pressed, not where they had moved to
+  by the release. A click on a moving planet follows it instead of dropping
+  a new body where the planet used to be. The hover ring and the click now
+  reach equally far.
+- **Select (Q).** A new button beside the hand in the camera controls.
+  - While it is on, a click only selects the nearest object, with a ring
+    showing what it would take.
+  - A click on empty space clears the selection.
+  - Nothing is thrown, dropped, painted or erased, however fast the run.
+  - It works in every lab, in 2D and 3D.
+  - The hand, Q or picking a tool turns it off.
+- **An objects list in Inspect.** Every object in the scene is listed
+  beside the selected one's card: bodies, balls, posts, sources, copies,
+  pins or particles.
+  - Each row gives the name, the kind and the two or three figures that
+    matter in that lab, in your units.
+  - Click a column to sort. Click a row, or use the arrow keys and Enter, to
+    select.
+  - Only the rows in view are drawn, so it stays quick with 1500 balls.
+  - The order holds while the pointer is over the list, so a row cannot move
+    from under a click.
+- **Orbit lines.** In Gravity, a click on a drawn orbit follows its body,
+  running or paused, in 2D and 3D. With Select on, a click on a trail does
+  too, which helps when only the lines show.
+- **One selection contract in every lab.** `objects()`, `select(id)`,
+  `selectedId()`, `pick()` and `spot()` work on ids that last.
+  - Collisions keeps a selection on the same ball after erasing or
+    rewinding.
+  - Fluid keeps a selected post through rebuilds and saved states.
+  - Cloth's pins can be selected and inspected, showing the links each holds
+    and how hard they pull, with Free this pin.
+  - Inspect, the head-up display, the Select tool, the list and the
+    narrators' Show me all go through it.
+- **Gravity's 2D and 3D twins are merged.** Picking, erasing, throwing, the
+  follow ring and the hover tag now run through one `pickBody()` with a
+  projector.
+- **Tilt marks.** The 3D view's drop lines and foot rings now have a switch
+  under Gravity's Display, beside velocity vectors and trails.
+
+### One timeline
+
+- **The player bar is laid out like a video player's.** The rewind
+  timeline runs across the top, with play, step, reset, speed and the
+  capture buttons beneath it.
+- **Capture lives in one place:** Record clip, Record data and Save state
+  in the player bar.
+  - Each shows a live line: format and quality, columns and rate, or the
+    time, size and rows so far.
+  - A recorder turns into its own stop button while recording.
+  - A button says when it is not available in this lab.
+  - The Library's capture cards, which repeated them, are gone. The Library
+    holds what you saved.
+- **The timeline marks the run.** A red or cyan span shows while a clip or a
+  dataset records, and a green tick marks each state saved in this run. The
+  Telemetry plot's drag-to-rewind shows the same marks.
+- **Capture settings are in Settings.** They have their own section, opened
+  from the button at the end of the player bar. It holds clip quality and
+  labels, the director's switch and Preview direction, the data rate,
+  tracks, and what a dataset holds.
+- **The stage's status line no longer looks clickable.**
+  - The time and the frame rate are plain text.
+  - A recording light shows what is recording.
+  - Only the notices and the director's chip are buttons.
+  - The Running and real-time chips are gone: they repeated the Play button
+    and Insights.
+
+### Drag handles
+
+- **The instruments deck has a real drag handle:** a visible pill in the
+  gap above the deck that brightens on hover and while dragging. A
+  double-click steps through compact, standard and tall.
+- **The Inspector column can be resized** with a grip on its inner edge.
+  - Its width is remembered.
+  - It is hidden in focus mode and in the one-column layout.
+- **Both grips work from the keyboard.**
+  - The arrows step, and the Page keys step further.
+  - Home and End jump to the ends.
+  - Enter restores the standard size.
+  - Screen readers hear each grip's size in pixels.
+- **The stage keeps at least 260 px of height,** whatever size the deck is
+  given.
+- **One `dragHandle()`** now serves both grips and the Telemetry plot's
+  scrub.
+
+### Duplicates swept, and honest marks
+
+**Removed, with what replaces each:**
+
+| Removed | Use instead |
+| --- | --- |
+| The deck's size button | Its grip |
+| The deck header's repeat of the first warning | The stage's alert, the caution lights and the Now view's cards |
+| The Guide's scene, tool, view and Random buttons | The scene menu, the rail and Controls. The Guide is now a legend of each tool and view: glyph, name, key and hint |
+| The top bar's Units, HUD and keyboard buttons | The Settings gear. U, ?, Shift+H and Shift+S still work. The Graphics button stays, because it shows the tier in use |
+| Gravity's Pan tool | The hand in the camera controls, or Space-drag |
+| Gravity's Follow switch | Follow on the rail |
+| Gravity's Zoom dial and its View section | The rail's zoom |
+| Inspect's Release camera action | The card's × |
+| Inspect's per-figure plot buttons | The figure's own button, and Pin to Telemetry on the chart |
+| Chaos's "Restart from these angles" | Reset (R) |
+
+**An Insights tab that means something.** It shows a mark only when there
+is something to see:
+
+- an amber or red dot with a few words while a warning or a critical
+  problem stands;
+- a plain count of Story moments you have not read.
+
+A calm run leaves the tab bare, and a selection no longer puts a dot on
+Inspect.
+
+**Look-alikes told apart.**
+
+- Restarting the run has its own glyph and is named "Restart the run".
+- Graphics has its own glyph, apart from the Controls tab's.
+- Fields' Move tool is now G, so V is only Next view.
+- The stage's status chips are announced as "Run status", so the head-up
+  display is the only thing called HUD.
+
+**Smaller fixes.**
+
+- The Random dice no longer shows another lab's name.
+- "Drawing is the bottleneck" appears only when drawing really takes most of
+  each frame.
+
+### Fixed in review
+
+- **The objects list holds its order** while the pointer is over it. It had
+  read row positions as ids, so in Gravity the rows reshuffled four times a
+  second under the pointer.
+- **A followed moon keeps its ring** while it sits inside its planet's drawn
+  disc.
+- **A clip's span on the timeline survives a reset mid-recording,** and so
+  does a dataset's.
+- **The deck's limits hold:**
+  - in the one-column layout, where it may take 80 % of the screen;
+  - in a short window, where the tall preset no longer squeezes the stage
+    under 260 px.
+  - The grip's value never exceeds its maximum.
+- **Settings' focus trap reaches the Capture section's fold.**
+- **"Running slower than requested" names the cause its meters show:** the
+  step cap, the solver's budget, or slow frames.
+- **The stage's alert and the Insights tab use the same words,** "N to
+  check" or "N critical".
+- **Unseen counts have their own look,** a bare "+n", apart from the pills
+  that hold totals and progress. The Library uses it for items saved while
+  another tab was open.
+- **Accessibility.**
+  - Pin to Telemetry keeps one label.
+  - A pinned figure says so in its name.
+  - The list's units meet AA contrast.
+- **Every selection now goes through `select(id)`:** the Chaos, Fields and
+  Waves narrators, and clearing with `select(null)`. The labs' separate
+  `deselect()` is gone.
+
+### Checks
+
+| Suite | New checks |
+| --- | --- |
+| `labs3.py` | A click on a moving body follows it |
+| `nav.py` | The Select tool, and the removed Gravity controls |
+| `solar.py` | Orbit-line clicks in 2D and 3D. Empty sky beside an orbit still drops a body. A followed moon is ringed inside its planet. |
+| `workspace.py` | The objects list: it sorts, a row click selects, and its order holds under the pointer and re-sorts after. The grips: separators, bands that spare every tab, drags that persist, keys, and the stage kept usable in short, stacked and stored-extreme windows. The Insights tab's honest marks. |
+| `capture.py` | The capture cluster. The timeline's spans and ticks on the track and on the Telemetry plot, read from its pixels. A span restarts after a reset mid-clip. |
+| `shell.py` | Each removed opener's section is still reachable. The focus trap reaches the Capture fold. The slow-run cause. One alert wording. Tool keys that are their own. Look-alikes told apart. |
+| `notebook.py` | The Guide has no buttons. The Library has no capture cards. |
+| `placement.py` | The dice follows every change. |
+
+Every rewritten check asserts the new behaviour at least as strictly as
+before. The new checks were run against the code before each fix, and fail
+there.
+
+## 2.18.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Four features on Dennis's call, built side by side and merged:
+
+- worlds that take their climate from their stars;
+- an Insights pane that narrates the run as it happens;
+- one Settings dialog for everything that was spread across four sheets;
+- a director's camera that films a recording like a film crew would.
+
+Each was reviewed independently before release, and the review's findings
+were fixed before merging.
+
+### Planets take their climate from their stars
+
+- **Every star shines by its mass,** and each world is warmed by the
+  starlight of all of them. Binaries, added stars and removed stars all
+  change it.
+  - Luminosity follows a piecewise main-sequence relation, with the Sun as 1.
+  - Equilibrium temperature is T_eq = 278.6 K × S^¼ × (1 − A)^¼, with a
+    Bond albedo by kind and by air.
+  - Air is kept or lost by the cosmic shoreline (Zahnle & Catling 2017).
+  - Oceans boil past the runaway limit S > 1.06 (Kopparapu 2013).
+  - A grey greenhouse, calibrated on Earth's 288 K and Venus's 737 K,
+    warms the surface. Giants and brown dwarfs add their own internal heat.
+- **Climate classes.**
+  - Rocky worlds can be:
+    - molten, with lava glowing in a dark crust;
+    - hothouse, under a pale, Venus-like sky;
+    - hot and dry;
+    - airless;
+    - cold desert;
+    - temperate, with oceans and clouds;
+    - eyeball, with open water under the star and ice on the night side;
+    - cold, with ice caps spreading toward the equator;
+    - frozen.
+  - Giants run from ammonia bands through white water clouds and clear
+    blue skies to a dark envelope with a glowing night side.
+- **Temperatures follow starlight with a lag.** Eccentric orbits have
+  seasons, and a world pushed toward its star warms over time. A moved
+  world's oceans boil and its spin locks as it settles.
+- **Tidal locking.** Close-in worlds and moons become tidally locked
+  (Gladman et al. 1996), against whichever heavier body raises the
+  strongest tide on them. A moon locks to its planet. In 3D a locked world
+  keeps one face to its star, and Mercury keeps its 3:2 resonance.
+- **Inspect explains every world's climate.**
+  - Each world shows its starlight (Earth = 1, and W/m²), its equilibrium
+    and surface temperatures in the chosen units, and its hottest and
+    coldest.
+  - It also shows the world's air, climate and rotation, each with a line
+    on why.
+  - Each star shows its luminosity.
+- **Our Solar System lands on the real temperatures,** and every world
+  keeps its identity:
+
+  | World | Temperatures | Looks |
+  | --- | --- | --- |
+  | Mercury | 440 K | |
+  | Venus | 230 K, with a 737 K surface | hazy |
+  | Earth | 255 K and 288 K | blue |
+  | Mars | 210 K | red, with polar frost |
+  | Jupiter | 110 K | banded |
+  | Neptune | 47 K | banded |
+- **Tracks and saved runs keep the climate.** Gravity's per-body tracks
+  gain `temperature_K` and `instellation_earth`. Rewind and saved states
+  keep each world's warmth.
+
+### Insights narrates the run
+
+- **A Story view.** It lists the moments each lab's narrator notices:
+  - newest first, stamped with simulated time;
+  - each saying what happened and why, with the numbers behind it.
+
+  Today's insights and their fixes are now the Now view.
+- **Gravity narrates in depth.** It measures every orbit about what holds
+  it: Hill-sphere primaries, bound binaries, and barycentres for distant
+  bodies. It tells:
+  - each throw or drop, and the orbit it starts, against the escape speed;
+  - a giant pulling the barycentre out of the star, the star's wobble, and
+    how little its tide disturbs the planets close in;
+  - orbits that drift, naming the body perturbing them, including the inner
+    orbits of a star that a heavy companion has paired with;
+  - close passes and their slingshot;
+  - captured and lost moons, and binaries forming;
+  - mergers and what they formed (two at once into one survivor included),
+    falls into the star, and ejections;
+  - resonances, orbits that truly cross, and pairs packed too tight;
+  - first orbits, timed against Kepler's law;
+  - a disk clearing;
+  - once a scene, why the drawn sizes are larger than life.
+- **Every other lab narrates too,** each moment measured against its law:
+
+  | Lab | What its narrator measures |
+  | --- | --- |
+  | Collisions | The gas relaxing to Maxwell–Boltzmann, and cooling by Haff's law |
+  | Fluid | A dam-break front against Ritter's 2√(gh₀) |
+  | Waves | The wavelength against c/f, and the fringes against the slit law |
+  | Chaos | The Lyapunov time and the copies parting, and a damped swing's energy halving every ln 2 / b |
+  | Cloth | A cloth's lean in the wind |
+  | Fields | The cyclotron period, and the E × B and grad-B drifts |
+- **Show me and the tab.**
+  - Show me follows, selects or frames what a moment is about.
+  - Repeats fold into one entry, and keyboard focus stays put when they do.
+  - An amber count on the Insights tab says how many moments are new.
+  - Important moments are announced to screen readers.
+  - The Now and Story views work with the arrow keys.
+  - When there are problems to check, the tab opens on Now.
+- **The story follows the run.** It starts afresh when a scene loads or
+  restarts, and waits while the run is paused. It is kept for each lab,
+  and drops what a rewind undid. The HUD's alert opens the Now view.
+
+### One Settings dialog
+
+- **One place for every setting.** Graphics, Units, the head-up display
+  and the keyboard shortcuts are now sections of one dialog.
+  - Open it with the gear in the top bar, or Shift+S.
+  - The Graphics, Units, HUD and keyboard buttons each open it at their own
+    section, as do U and ?. Pressed again, U and ? close it, as they closed
+    the old sheets.
+- **A true modal.**
+  - Tab stays inside the dialog.
+  - Esc, the close button, or a click outside closes it, and returns you to
+    where you were. A press that starts inside and drags off does not close
+    it.
+  - On a phone it fills the screen.
+- **Graphics settings of your own,** apart from the tier: resolution,
+  antialiasing, mesh detail, bloom, film grade, shadow map and softness,
+  fill light, haze, contact shadows, environment light, texture size and
+  filtering, and floor reflections.
+  - Each shows the tier's own value, and resets on its own or with Reset to
+    tier.
+  - Each applies at once, and holds over whichever tier is in use, Auto's
+    included.
+  - Each is kept in this browser.
+  - Nothing above what your GPU reports is offered.
+- **The machine's verdicts.** The Graphics section lists the four hardware
+  verdicts (GPU, CPU, memory and texture limit), and marks the one that set
+  the suggested tier.
+- **Engine fixes found along the way.**
+  - Turning shadows off now frees their shadow map.
+  - Contact shadows switched off stay off on tiers with floor reflections.
+  - Fluid's field resizes when mesh detail changes.
+
+### A director's camera for recordings
+
+- **Direct clips like a film.** Turn it on in the Library's capture
+  settings, and a clip is filmed for you. It opens on an establishing wide
+  shot, then makes slow pans, dollies and, in 3D, orbits onto what is
+  happening. It returns to a wide shot between subjects.
+- **Each lab tells the director what is worth filming.**
+
+  | Lab | What it films |
+  | --- | --- |
+  | Gravity | Close encounters, mergers, ejections, the fastest body, the heaviest body and its system, and each Solar System world with its moons |
+  | Collisions | The tracer, the densest cluster, the fastest ball |
+  | Fluid | The splash front, the fastest flow |
+  | Waves | The sources, the interference pattern, the detector, the brightest spot |
+  | Chaos | The pendulum tips, where the copies part |
+  | Cloth | The tear, the wind-blown edge |
+  | Fields | The tracked particle |
+- **No cuts or jolts.**
+  - Moves between shots pull out, travel and push in along one eased path
+    (van Wijk & Nuij's smooth zoom and pan).
+  - Fast action gets a wider frame.
+  - Pan, zoom and turn speeds have fixed limits on every frame.
+  - With reduced motion, every limit is halved and shots last longer.
+- **Your hand comes first.** If you move the camera during a take, the
+  director waits until you have left it alone for four seconds. When the
+  clip stops, your view comes back as it was, and so does Gravity's Follow.
+- **An amber chip on the stage** names the current shot, and hands the
+  camera back when pressed. Preview direction runs the director without
+  recording.
+- **Live mode only.** The director moves the view you are watching. A
+  second camera filming in the background would draw every recorded frame
+  twice, so it is left for later.
+
+### Checks
+
+| Suite | What it adds or changes |
+| --- | --- |
+| `tests/planets.py` | Climate checks: the 3D material, the locked face, and lava in portrait |
+| `tests/solar.py` | Equilibrium temperatures, surfaces and cloud tops, identity and spin, and the Inspect rows |
+| `tests/workspace.py` | A Story group. The narrator answers a brown dwarf at the Star system's edge, throws into Empty sky, Collisions and Chaos. It tells each of two mergers into one body, and watches inner orbits once a companion pairs with the star. The story resets on a scene change and holds while paused, and focus stays put when an entry folds. Insights opens on Now while a warning stands, and on Story when calm. |
+| `tests/shell.py` | The Settings dialog: its openers and sections, focus kept inside, its own keys (U and ? pressed again close it), the backdrop and a press dragged off it, and the desktop and phone layouts |
+| `tests/world.py` | Graphics settings reach the engine, survive a reload, hold over a change of tier, reset, free their targets, and stay within the GPU's limits. Without WebGL 2, Settings has no Graphics section. |
+| `tests/hud.py` | The head-up display's section in Settings |
+| `tests/capture.py` | The director: off by default, moves within its limits, gives way to the user's hand, returns the view (even when a take starts mid-ease), and keeps reduced motion. Gravity reports no merger after loading a state from before it. Gravity's track header gains its two climate columns. |
+| `tools/check.mjs` and `eslint.config.js` | Both skip `.claude/`, where agents keep their working copies |
+
+## 2.17.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+On Dennis's call to go over every simulation's export logic, after
+Gravity's: every lab's dataset now stands on its own for someone who never
+saw the run. An audit recorded each lab and found three that kept no record
+of their objects at all, and none that said where its charges, sources,
+posts or copies began.
+
+### Every lab tracks its objects
+
+- **Collisions tracks every ball.**
+  - Each row has the ball's number, radius, mass, position, velocity and
+    spin, and whether it is the Brownian tracer.
+  - Before, the tracks followed only the Brownian scene's tracer, so an
+    ideal-gas run, the lab's centrepiece, left no per-ball record from
+    which to read the speed distribution.
+- **Fluid tracks one particle in eight,** chosen by number so the same
+  particles are followed all run. Each row has position, velocity and
+  density. Before, Fluid kept no tracks at all.
+  - Particles now carry stable numbers through every swap that removes one,
+    and through rewind and saved states.
+- **Cloth tracks every third point along each row and column of the weave,
+  plus every pinned point.** Each row has the point's column, row and pin,
+  so the cloth's shape can be rebuilt. Before, Cloth kept no tracks at all.
+
+### Every README records the scene
+
+The README now has a "scene at the start" section in every lab:
+
+- **Collisions:** the box, the radii, the tracer, gravity, e and μ.
+- **Fluid:** the tank, the particle spacing, gravity and tilt, and every
+  post.
+- **Waves:** the grid, the detector line, the slits, the edges, c, f and
+  every source.
+- **Chaos:** the arms and bobs, g, the spread between copies, and every
+  copy's starting state.
+- **Cloth:** the weave, its spacing, links and pins.
+- **Fields:** the world, k, B and its gradient, E₀, the probe, and every
+  charge.
+- **Gravity:** G, the softening and merging, beside its bodies.
+
+The data package keeps the same facts and tables, for software.
+
+### Units, checked against the code
+
+- **Fields' potential and its tracked energies have real units now.** The
+  potential is px²/s² per C/kg, converting to volts by the same scale as E.
+  The tracked energies are px²/s² per unit mass, converting to J/kg. They
+  had been listed as bare simulation units. The lab's scale note now says
+  the app shows potentials in simulation units, and the dataset gives the
+  factor.
+- **Chaos's spread is described as the code applies it.** Each copy's lower
+  angle starts δ₀ beyond the last's.
+
+### Checks
+
+- `tests/capture.py` records a dataset in every lab. Each must have:
+  - tracks;
+  - unique ids within a sample, the same ids from the first sample to the
+    last, where nothing is added or removed;
+  - a scene section;
+  - every column described.
+
+## 2.16.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+On Dennis's call, after analysing a 17-body Gravity run in Excel: a
+dataset must make sense to someone who never saw the run. His files
+carried bare column names in the engine's units, with no scene, settings,
+scale or body names. His per-body tracks had silently stopped at under
+half the run. Also on his call: README badges that are easy to read, and a
+contents table in place of a row of links. A fix for clips that froze part
+way, which he found in a 7-minute recording. And the engine's release shown
+beside the name.
+
+### Datasets that explain themselves
+
+- **A ZIP of everything.** A dataset's ZIP download in the Library holds:
+  - its CSVs;
+  - a README that a person can read;
+  - a `datapackage.json` that software can read: a Frictionless Tabular
+    Data Package, which pandas, R and the frictionless tools take with
+    every column's type.
+- **The README covers everything a reader needs:**
+  - every column's unit, its meaning and the factor to SI units;
+  - the lab, the scene and the settings, by their Controls names;
+  - the scale and coordinates;
+  - the recording's time span, sample rate and start;
+  - the release that recorded it;
+  - how the files join (on `t_s`) and what an empty cell means;
+  - in Gravity, the bodies the run started with, by name, class, mass and
+    what each orbits.
+- **Older datasets gain one too.** The README and data package are built
+  when a dataset is downloaded, from the Library item and the lab's
+  dictionary.
+- **Every lab has a column dictionary.** Each of the seven labs gives every
+  column a unit, a meaning and, where it has one, its SI factor. A check
+  fails if any column lacks an entry.
+- **The Library shows units too.** A dataset's Details show each column's
+  unit beside its range, with its meaning on hover.
+
+### Gravity's files read on their own
+
+- **`t_years`, in both files.** `t_s` is the engine's clock (at G = 1×, a
+  year is 4.41 of its seconds), so a reader had no way to know a run's real
+  span.
+- **The tracks say who each body is**, with `name`, `kind` and `orbits_id`:
+  the body it orbits at that moment, a moon's planet or else the heavier
+  body pulling hardest, as Inspect reports it.
+- **The new columns follow the old ones**, so analyses built on earlier
+  files still line up.
+
+### Tracks keep the whole run
+
+- **The bug.** The recorder stopped writing tracks at 400,000 rows and said
+  nothing. A 17-body run at 60 Hz reached that limit after about 23,500
+  samples. Dennis's 50,369-sample run kept per-body tracks for only its
+  first 48 %.
+- **The fix.** When the tracks fill, every other sample's rows are dropped
+  and the stride doubles. So the tracks thin evenly and always reach the
+  end of the run. The README, the Details and the save notice say how far
+  they were thinned.
+
+### Clips that never freeze
+
+- **The bug.** A 7-minute clip froze at 1:15 and showed one still frame
+  until the end. The recorder filmed the stage canvas itself. Opening the
+  deck's charts shortened the stage, and a WebM stream cannot change size
+  part way. So the encoder ran on while players held the last frame.
+- **The fix.** A clip now records its own canvas, fixed at the stage's size
+  when recording began. Each frame copies the stage into it, scaled to fit,
+  with dark bars if the stage changes shape. Resizing the window, opening
+  the deck or folding a panel no longer stops the picture.
+
+### Engine version
+
+- **ENGINE and the release now sit beside the name in the top bar**, in the
+  instruments' monospace, linking to this changelog.
+- **The release comes from `js/core/version.js`,** the same place that
+  names it in every dataset. `tools/check.mjs` ties it to `package.json`.
+- **It steps aside on narrower windows,** where the lab tabs need the room.
+
+### CSV
+
+- **Text cells are quoted** as RFC 4180 asks, when they hold a comma, a
+  quote or a line break. Gravity's tracks now carry names.
+
+### README
+
+- **The badges are readable.** Their message colours are the deeper amber,
+  teal and green, which give white text about 5:1 contrast. The bright
+  tints stay on the dark labels.
+- **The row of inline links became a contents table** under the tagline:
+  Start here, Work with it, Go deeper and The project.
+- **Capturing runs describes the dataset files**, column by column.
+
+### Checks
+
+- `tests/capture.py`:
+  - the ZIP is whole, with its four files;
+  - the data package matches the CSV headers and describes every field;
+  - the README explains the scene, columns, settings and bodies;
+  - Gravity's context columns are there;
+  - every lab's columns are all described;
+  - CSV text is quoted;
+  - tracks forced to thin still reach the end of the run;
+  - a clip keeps its size, and keeps getting new frames, when the stage
+    changes shape mid-recording.
+- `tests/boot.py`: the engine's release beside the name matches
+  `package.json`.
+- `tests/capture.py` waits for the vault to finish connecting before it
+  checks the vault's mode. A cold start can take longer than the fixed wait.
+- `tools/check.mjs`: the release named in datasets (`js/core/version.js`)
+  must match `package.json`.
+
+## 2.15.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+On Dennis's call to go over every simulation's world: the room around
+each apparatus, its textures, lighting and realism, a camera that goes all
+the way round, and the finish of every apparatus. Also on his call: a
+graphics tier system that weighs the whole machine, the CPU and memory as
+well as the GPU. A fix for the Pluto orbit line he caught hula-hooping.
+And, on his call, a Library page restructured so that what is what is
+obvious at a glance.
+
+### Gravity: Pluto's orbit holds still
+
+- **The bug.** Charon swings Pluto round their barycentre at about 24 m/s,
+  against Pluto's 4.7 km/s round the Sun. An orbit taken from Pluto's own
+  motion swung with it, 1.6 % in size every 6.4 days. At the Solar System's
+  pace that was a tight, fast hula-hoop while every other orbit held still.
+- **The fix.** A planet's orbit is now its whole system's, the planet and
+  its moons together, as the published elements are. The drawn line is
+  carried with the planet's own small swing, so it still passes through
+  the planet. This holds for:
+  - the drawn orbits, in 2D and 3D;
+  - Inspect's orbit size, period, shape, tilt and status;
+  - the orbit tilts readout;
+  - the live Math.
+- **It reaches the Star system too.** Its planets that keep moons hold
+  still the same way.
+- **The check.** It steps a turn of Charon. The orbit's size holds to 1e-5
+  and its shape to 2e-5, where Pluto alone swings by 1.6 %. Inspect reads
+  39.4 AU throughout, and the line passes through Pluto.
+
+### The studio, round every apparatus
+
+- **The camera goes all the way round.** Fluid was held within 60° of its
+  front. It now orbits freely, like every other lab.
+- **Every apparatus is finished at the back.**
+  - The Fluid tank's back is stove enamel with two steel stiffeners and a
+    maker's plaque, "Water Flume".
+  - The ripple tank's screen has the same: enamel, stiffeners and a
+    "Ripple Tank" plaque.
+  - Bare gunmetal had read as a featureless black slab from behind,
+    because metal mirrors only the dark room behind the camera.
+- **The Fluid tank seen end-on.** A ray leaving the tank showed the
+  softboxes, which light the studio but stand nowhere in it, so the tank
+  glowed with a panel the room around it lacked. It now shows the room. At
+  a grazing angle the glass mirrored a sheet of softbox light over the
+  water. Its reflection is now held down toward grazing, while the home
+  view keeps its full glints.
+- **The backdrop's glow follows the camera.** It stays behind the
+  apparatus from any side, so a silhouette always has something to stand
+  against.
+- **A fill light follows the camera.** It is soft and shadowless, so the
+  side facing you is modelled, the back as much as the front. It is
+  light-linked away from the floor, so the key's shadows stay under the
+  apparatus. A warm bounce lights the undersides.
+- **The floor.**
+  - It is polished concrete, with quiet clouding and a fine sand of
+    aggregate.
+  - The key's hard point glint on it, which bloomed into a white blob from
+    many angles, is kept faint. A softbox reflects as broad shapes.
+- **Contact shadows.** A soft pool grounds every apparatus on its floor, on
+  every tier, so even Lite, which has no shadows, stands on it.
+- **Haze.** A faint beam crosses the studio air from the key, on High and
+  Ultra.
+- **Gravity's worlds seen against their star.** A thin ring of light now
+  shows round the night side, scattered forward through the air, as
+  Earth's does seen from the Moon in an eclipse. Planets between you and
+  the star read as spheres, not holes. Night sides are a touch less black.
+
+### Graphics tiers that weigh the whole machine
+
+- **The suggested tier is the cheapest of four verdicts:**
+  - the GPU, by name;
+  - the CPU, by its threads and a 16 ms speed test;
+  - the memory the browser reports;
+  - the largest texture the GPU takes.
+- **The Graphics menu reads the machine.** It shows the threads, the CPU's
+  measured speed, the memory, the suggestion and the part that set it.
+- **Each tier is a fuller budget:**
+  - texture size, from 256 on Lite to 2048 on Ultra;
+  - texture filtering, from 1× to 16×;
+  - the environment light's resolution;
+  - the shadow's penumbra;
+  - whether the fill, the haze and the contact shadows are on.
+- **No tier asks more than the GPU offers.** MSAA samples, anisotropy and
+  texture size are capped at what the GPU reports.
+- **Large textures never stall a lab.** Ultra's 2048 textures are painted
+  in idle moments after a first copy at 1024. A change of tier repaints
+  them the same way.
+- **Shadows are equally soft on every tier.** A larger map only sharpens
+  their edge. Before, Ultra's shadows were harder than High's.
+
+### The Library, restructured
+
+- **Two sections, Capture and Saved**, each under its own heading with its
+  controls beside it.
+- **Capture is a control bar of three buttons.**
+  - Record clip and Record data wear the familiar red record dot in a ring.
+  - While recording, the dot turns into a stop square on a pulsing red
+    disc, the label to Stop, and the line under it to the time, size or
+    rows so far.
+  - Save state has its own mark, and confirms "Saved" for a moment when the
+    Library has it.
+  - Each button shows its key, and a lab that cannot record or save says so
+    on a disabled button.
+  - The lines under the buttons break where they read, never mid-phrase.
+- **The capture settings fold out** from a Settings button beside the
+  Capture heading, right by the buttons they shape, and stay as left. They
+  had sat at the bottom of the page, under every saved item.
+- **What a dataset will hold** folds under the bar as column chips. Before,
+  it was a long sentence.
+- **Saved has its count, filter and storage line in one place.** The
+  storage note is a single quiet line, not another card.
+- **Each item reads at a glance:**
+  - its kind (video, dataset or saved state) shows in its colour, tile and
+    tag;
+  - its main action leads, filled in that colour: Preview, Details or Load;
+  - its downloads are named by format (WEBM, CSV, Tracks CSV, JSON) with a
+    download mark, where "Save Per-body tracks CSV" had been;
+  - Delete is a quiet trash button in the corner, red on hover, and still
+    asks first;
+  - a pencil appears on the name to show it can be renamed.
+- **Wide notebooks tile the items side by side**, and the capture bar keeps
+  a comfortable width.
+- **Glyphs never join a button's spoken name.** They are drawn by CSS with
+  empty alt text, so a screen reader hears "Details", not "visibility
+  Details".
+
+### Two GPU memory leaks, found and fixed
+
+- **The bloom's eleven render targets** leaked at every change of tier and
+  every resize of the window. The post chain was rebuilt each time, but
+  only the composer's own two targets were freed, never its passes'.
+- **The studio's environment light** leaked at every rebake. A render
+  target's texture is freed only with its target, and only the texture was
+  being disposed.
+- **The count now holds.** Cycling Ultra and Lite holds the GPU's texture
+  count steady, where it had grown by about eleven a change.
+
+### Checks
+
+- `tests/solar.py`: Pluto's orbit holds through a turn of Charon.
+- `tests/world.py`:
+  - Fluid seen from behind, and the backdrop's glow behind it;
+  - each tier's budgets reaching the studio and the texture shop;
+  - Ultra's finer environment;
+  - the GPU, CPU, memory and texture-limit verdicts, and the suggestion
+    as the cheapest of them;
+  - the speed test;
+  - the Graphics menu reading the whole machine;
+  - a change of tier freeing what the last one made.
+- `tests/capture.py`: the CSV download is pressed by its stable key, as its
+  label is now its format.
+- `tests/run_all.py`: World gets a 900 s ceiling of its own. It renders every
+  lab and every tier in 3D on software GL, and outgrew the shared 600 s.
+
+## 2.14.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+On Dennis's call: no more accidental highlighting of words and sentences
+across the interface, done as one standard rule rather than one-off fixes,
+and covering short labels too, such as "Collisions · Ideal gas". And a fix
+for the Star system, whose moons were occasionally lost, found by this
+release's full test run.
+
+### Selection
+
+- **The whole workspace is unselectable.**
+  - A click, drag or double-click never paints a highlight anywhere:
+    - the top bar and lab tabs;
+    - the stage header, status chips and rail;
+    - dial names, section headers and gauges;
+    - the Guide's prose, the Math page, the Experiments and the Library;
+    - the Inspect and Insights panes;
+    - the keyboard, units, graphics and HUD sheets, and the scene menu.
+  - A long press on a touch screen opens no copy menu.
+  - Select-all selects nothing.
+- **One rule, in `css/tokens.css`.**
+  - The document is unselectable, and text fields select again, as typing
+    needs. WebKit would otherwise refuse their input.
+  - A block meant to be copied opts in with `.selectable`. Inside it,
+    buttons, tabs and icons still never select, since an icon's ligature
+    name would copy as a stray word.
+  - Images and video never drag out as a ghost picture.
+- **The one-off rules are gone.** The dial wheel, the deck's resize drag and
+  the icon glyphs each set `user-select: none` of their own. The one rule now
+  covers them all, so no element sets its own.
+- **Text fields work as before.** A dial's typed value and a Library item's
+  name both select a word and take new text.
+
+### Gravity: the Star system's moons hold
+
+- **The failure.** The full test run lost one of the Star system's three
+  moons in its 30 s run. Over 150 runs, about one in forty lost a moon, always
+  into its own planet.
+- **The cause: the comet.** It weighed a third as much as a moon, and its
+  orbit crosses theirs. A close pass knocked a moon onto an eccentric orbit
+  that ended in its planet: one moon's distance swung out to 10.5 px and in
+  to the merge distance.
+- **The fix.** The comet is massless, as Halley's is in the Solar System. It
+  feels every pull and pulls on nothing. Tilted orbits' polar comet is
+  massless too. Over 150 runs after the fix, no moon was lost, and each
+  stayed within a fraction of a pixel of its usual range.
+- **A moon hit by a comet stays a moon.** When a small world (a moon, dwarf
+  planet, asteroid, icy body or comet) takes in another small world, it now
+  keeps its class. Before, the class rules ranked it lowest and "promoted" a
+  moon that took in a comet to a terrestrial planet.
+
+### Tests
+
+- **`tests/shell.py`, four new checks, each failing without the rule:**
+  - `nothing_in_the_workspace_selects`: select-all on every notebook page,
+    deck pane, sheet and menu, with a saved item and a selected body, in 2D
+    and 3D, selects no text;
+  - `gestures_select_nothing`: real gestures select nothing, on the Guide's
+    prose, a dial's name, a gauge and the stage header's two-word label;
+  - `text_fields_still_select`: the dial's value field and the Library
+    rename field still select and edit;
+  - `selectable_opts_in`: `.selectable` content can be selected.
+
+### Docs
+
+- **README:** Mouse and touch says the workspace's words never highlight,
+  and text fields still select.
+- **ARCHITECTURE:** Conventions describes the selection rule.
+- **CONTRIBUTING:** the house style says how to opt content in.
+- **ARCHITECTURE:** the massless comet, and `mergedKind`'s rule for small
+  worlds.
+- **`tests/planets.py`:** `mergers_keep_their_composition` adds a moon that
+  takes in a comet (still a moon) and one that takes in a planet (classed by
+  mass).
+
+## 2.13.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+On Dennis's report that a body placed in a system with larger bodies and a
+host star often sailed straight off into space, as if nothing were around
+it. And, as the repository began to draw stars and forks, a welcome for
+contributors.
+
+### Gravity: throws and drops that obey the system
+
+- **The bug (Dennis's report).** A body thrown into a system often sailed
+  straight out of it as if nothing were there.
+  - Nothing was wrong with its gravity. It was thrown far too fast.
+  - A throw's speed was the drag's length in the world, times 1.6 a second,
+    so it grew as the view zoomed out.
+  - Measured with real drags of 30 to 60 px, throws left at up to 3.8 times
+    escape speed in the Star system's 3D view, up to 7 in Our Solar System,
+    and up to 13 zoomed out. At several times escape speed a pass barely
+    bends.
+  - The Star system's framing in 2.12.0 (0.6, from 0.85) had made the same
+    drag 40% faster there.
+- **Throws measured against the orbit (`throwVel`).**
+  - A drag's screen length over 90 px (`THROW_PX`) is its speed as a multiple
+    of the circular speed about the body that holds the point, added to that
+    body's own motion.
+  - About 127 px escapes.
+  - The same drags now throw at a third and two thirds of the circular
+    speed, in every scene, at every zoom and in either view, and none
+    escaped.
+- **The reading beside the arrow** gives the speed against the host, then
+  the multiple of the circular speed, and says when a throw will escape, in
+  2D and 3D.
+- **Drops orbit what holds the point (`hostAt`).** A click within half a
+  giant's Hill sphere puts the body round that giant, so zooming in on a
+  planet and clicking beside it gives it a moon. Before, every drop orbited
+  the star and the giant flung it away. A drop is refused only inside the
+  merge distance; the old rule (the host's radius plus 4 px) left a giant
+  almost no room for a moon.
+- **A drag begun on a planet launches from its surface (`throwFrom`).**
+  - Before, the new body started inside the planet, merged into it on the
+    first step and vanished, while the planet quietly gained its mass.
+  - Now it starts just outside, along the drag.
+
+### Community
+
+- **`CONTRIBUTING.md`**, a guide written to be welcoming and quick to follow:
+  - the ways to help, code or not;
+  - a first contribution in five steps, from fork to pull request;
+  - every check, matched to what CI runs, and how to run the browser tests;
+  - a tour of the code;
+  - the house style for code, physics and words;
+  - the ✒ file headers in full, with a worked example;
+  - what happens to a pull request.
+- **`CODE_OF_CONDUCT.md`**, written for a project about learning: beginners
+  and their questions are explicitly welcome. Concerns go to the maintainer
+  privately, and no one's personal email is published.
+- **`SECURITY.md`**: supported versions, a scope written for a static
+  browser app, and private reporting through GitHub's vulnerability
+  reporting, with a fallback that discloses nothing in public.
+- **Issue forms** in `.github/ISSUE_TEMPLATE/`:
+  - a bug report, which asks for the lab, view, steps, browser and
+    graphics tier;
+  - a physics accuracy report, which separates what the playground shows
+    from what physics says, with its source;
+  - a feature request;
+  - a chooser that keeps blank issues for questions, and steers security
+    reports away from public issues.
+- **A pull request template** with the checks as boxes. It carries no ✒
+  header, since GitHub copies it into every pull request; `tools/check.mjs`
+  exempts it by name.
+- **The README** gains a Contributing section, a "contributions welcome"
+  badge, a Contribute link, and the three documents in its table.
+  `.gitignore` covers the `.venv/` the guide sets up.
+
+### Tests
+
+- **`tests/placement.py`, four new checks:**
+  - `throw_speed_follows_the_orbit_not_the_zoom`: a 60 px drag at two zooms;
+  - `thrown_bodies_stay_in_the_system`;
+  - `drop_beside_a_giant_makes_a_moon`;
+  - `throw_from_a_planet_launches_from_its_surface`: it fails without the
+    fix, since the body is swallowed and the planet's mass changes.
+
+### Docs
+
+- **README:** Mouse and touch explains throwing and dropping in Gravity.
+- **ARCHITECTURE:** `hostAt`, `dropOrbit`, `throwVel`, `throwFrom` and
+  `throwText`, and a pointer to the contributing guide.
+
+## 2.12.0 (11/16/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Two follow-ups, on Dennis's call: steady the flaky pile test at its cause,
+and redesign the Star system so its worlds vary instead of six alike giants.
+
+### Collisions: a pile that stands on the floor
+
+- **The cause.** The solver ran two passes over the ball contacts, then set
+  any ball pushed through a wall back on it. A bottom ball the passes pushed
+  into the floor was lifted after the last pass, which reopened its overlap
+  with the ball above. A deep random pile under 900 px/s² was left with
+  bottom-layer overlaps of up to 3.3 px. `pile_overlap_small`, limited to
+  3 px, failed in about one run in eight, on main as well.
+- **The fix.** The walls now take part in every pass, as positions only, so
+  the floor's push carries up through the pile. The bounces and the
+  pressure count still follow once, after the last pass.
+- **Adaptive passes.** Two passes always, then up to four while a pass
+  still meets an overlap deeper than half a pixel. Over 40 random piles,
+  the worst overlap fell from 2.85 to 1.08 px and the mean from 1.69 to
+  0.55 px.
+- **Cost.** A sparse gas stops at two passes and costs what it did. Brownian
+  motion costs about a tenth more, and the deep pile about 0.03 ms more per
+  step.
+- **Still exact where it was.** The ideal gas keeps its energy to 10⁻¹⁴ and
+  relaxes to Rayleigh speeds as before. The check is unchanged and passes
+  with a wide margin.
+
+### Gravity: the Star system, and no two worlds alike
+
+- **Every class in one system.** In place of six gas giants (0.3 to 2
+  Jupiter masses):
+  - a grey rock on an eccentric orbit;
+  - a rust super-Earth;
+  - an ocean world at 1 AU (its year is still the metric year);
+  - a lavender sub-Neptune;
+  - a banded Jupiter-mass giant;
+  - a ringed pale giant of Saturn's mass;
+  - a deep blue ice giant.
+
+  Each giant has a moon.
+- **Stable by design.**
+  - Neighbouring giants sit at least four mutual Hill radii apart at closest
+    approach.
+  - Each moon is about a third of the way to the edge of its planet's Hill
+    sphere.
+  - The scene's softening is 1 px, down from 4. At 4 px the moons, a few
+    pixels from their planets, felt half their planet's pull, and the
+    star's tides pulled them loose within seconds. Close passes still end in
+    a merge long before 1 px matters.
+  - Over 14 runs of 60 to 90 s, every planet and moon survived, and energy
+    drifted 10⁻⁵ %.
+- **The comet is a comet.** At 0.01 the Star system's and Tilted orbits'
+  comets weighed three Earths and were classed as super-Earths. They are
+  now light comets. The Star system's starts at aphelion, between the outer
+  giants, so its first dive through the inner system comes seconds in
+  rather than among the planets at the start.
+- **No two worlds alike.**
+  - Each class has a few colours (`KINDS[k].hues`), and every world takes
+    one by its id, shaded lighter or darker.
+  - Over a run, the accretion disk's 131 giants show 39 colours, where they
+    showed eight shades of one.
+  - Worlds with a tint of their own, the Solar System's and the Star
+    system's, keep it.
+- **Calm worlds.**
+  - Sub-Neptunes and ice giants have a surface of their own in 3D
+    (`surface: 3`): faint bands under a cool haze, like Uranus and Neptune.
+    They had Jupiter's bands before.
+  - Uranus and Neptune take this surface too.
+- **Storms and rings.** Banded giants carry a storm about half the time,
+  calm worlds a dark spot about a third, each in the planet's own colours;
+  every giant used to carry the same orange spot. Rings come from one rule
+  for 2D and 3D (`ringed`): as a world was given them, else about two gas
+  giants in five, of any mass. In 2D, rings take the planet's colour washed
+  toward ice.
+
+### Tests
+
+- **`tests/planets.py`:**
+  - `star_system_planets_are_gas_giants` becomes
+    `star_system_has_every_class`;
+  - new `star_system_worlds_look_different`: seven colours, all four
+    surfaces, and rings on the pale giant only;
+  - new `star_system_giants_have_moons`;
+  - new `random_giants_vary`: random giants take several hues, and some wear
+    rings.
+- **`tests/check.py`:** the Star system's 30 s run accounts for its twelve
+  bodies, and its star, seven planets and three moons all survive.
+
+### Docs
+
+- **README:** the Planet classes section covers the variety and the new
+  Star system, and the 3D table describes it.
+- **ARCHITECTURE:** `hues`, the calm surface, `ringed`, the Star system's
+  design, and the Collisions solver's passes.
+- **Media:** the banner and the hero are recaptured with the new Star
+  system, and `docs/media/MANIFEST.md` records the run.
+
+## 2.11.0 (11/14/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+A refinement pass over the thumbwheel dials, on Dennis's call that they
+looked busy and cluttered, and that they should sit balanced and equal in
+size wherever they can, not stacked one on another.
+
+### The dials
+
+- **One box, not four.** A dial was a card inside its section, a wheel
+  inside the card and a framed value inside the wheel. The card is now an
+  open cell, the value has no frame, and the wheel is the only box.
+- **Quieter ridges.** The ridges are finer and fainter at rest. They part
+  round the value at its measured width (`--gap`), fade toward the ends
+  like a turning cylinder, and come up under the pointer, with focus and
+  while turning.
+- **The unit set back.** A value reads as its number with its unit or
+  suffix in a quieter tone (`9.81 m/s²`, `1.50×`), through the dial's new
+  `text()`, which leaves an unchanged value alone. A degree sign sits
+  against its number (`120°`, not `120 °`).
+- **Quieter chevrons and range line.** The chevrons are smaller and muted
+  until the pointer comes. The range line runs along the wheel's foot, with
+  a fine tick for the scene's value.
+- **Wheels in line.** Each cell puts its name, wheel and note on rows it
+  shares with the cells beside it (a CSS subgrid). The wheels of a row line
+  up even when one name runs to two lines, as with Chaos' Perturbation δ₀,
+  or one cell has a note under it, as with Gravity's softening. Browsers
+  without subgrid get a plain column.
+- **The focus ring is for the keyboard.** A dial taken with the pointer no
+  longer shows the cyan ring until a key is pressed in it.
+- **Typing a value.** The wheel itself becomes the field, ringed in amber.
+  Before, a boxed text field sat inside it.
+
+### The Math page
+
+- **Equal and side by side.** A formula's parameter dials sit as the
+  Controls page's do: equal cells two across in the inspector, each with
+  its symbol over its wheel. Chaos' m₂/m₁, L₂/L₁, g and b now read as a
+  square, where they were a stack of wheels of four different widths.
+
+### Tests
+
+- **`tests/interact.py`:** the Chaos start-angle dial now reads `35.1°`,
+  with no space before the degree sign.
+- **`tests/placement.py`, eight new checks:**
+  - the value has no box, and its unit is set back;
+  - the degree sign sits against its number;
+  - the ridges part round the value;
+  - a row's wheels are level past a two-line name, and beside a note;
+  - the focus ring shows for the keyboard only;
+  - the wheel is the field while a value is typed;
+  - the Math page's wheels are equal and side by side.
+
+### Docs
+
+- **ARCHITECTURE:** the dials' anatomy and grid, and the Math page's layout.
+- **README:** the release badge.
+- **Media:** the hero, the one picture that shows the Controls page, is
+  recaptured with the new dials, and `docs/media/MANIFEST.md` records the
+  run. It no longer says the gallery and the 2D and 3D pair show the
+  dials: they show the stage.
+
+## 2.10.0 (11/14/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+A polish pass over Gravity's scenes, on Dennis's report of glitchy orbit lines
+in Our Solar System, and his call for more flexible zoom there.
+
+### Orbit lines
+
+- **The glitch.** In 3D the camera sits inside the outer orbits. Pluto's
+  passed 425 px from it, so each of its 128 straight chords drew across the
+  stage as a line up to 25,000 px long. Eris's, Haumea's, Makemake's,
+  Neptune's and Sedna's did the same, and Eris's chords crossed the camera's
+  plane.
+- **The fix: orbits are now smooth curves** (`orbitFrame`, `orbitCurve`),
+  in 2D and 3D. Each starts with 96 points from its body, and any span that
+  would draw longer than a few pixels is halved again. The curve breaks
+  cleanly at the near plane. In 3D the stretch nearest the camera fades out,
+  so an orbit the view sits inside no longer sweeps across it. The longest
+  visible span in that view is now 7 px.
+- **Each orbit fades back round from its body**, brightest at the body, so
+  it shows which way the body goes.
+- **In the Solar System, depth marks give way to orbits** while Orbits is
+  on. A steep orbit's mark was a long stick across the view.
+
+### Zoom
+
+- **Wider 3D limits.** In the Solar System the free camera now comes in to a
+  few thousand km, close enough for the Earth and Moon without following
+  either, and goes out to the whole of Sedna's orbit (936 AU at aphelion).
+  That is 10⁻⁶ to 80 times the framing distance, where the limits had been
+  0.04 and 12. Elsewhere the range is 0.02 to 8, from 0.04 to 6.
+- **Faster in the Solar System.** Its eight decades of scale zoom twice as
+  far per step, through a new lab hook, `zoomPace`. It covers the wheel, the
+  rail's buttons and drag, and the keys. Pinch and scripted zooms keep
+  their exact factor.
+- **The wheel zooms toward the cursor there.** The scene no longer follows
+  the centre of mass, which it builds at rest, so following it only pinned
+  zoom to the Sun.
+- **Short-form readout.** The rail shows deep zooms as 125k% or 7.14M%, and
+  small ones to two figures.
+
+### Styles
+
+- **Names** carry a dark halo, so they stay legible over orbits and trails.
+- **Merge flashes** are about half their old size. Many at once share their
+  light, so the accretion disk's first seconds read as sparks, not white
+  blots.
+
+### Tests
+
+- **`tests/solar.py`, five new checks:**
+  - the orbits stay smooth with the 3D camera inside them (the longest
+    visible span 7 px, where the old chords reached thousands);
+  - the orbits stay smooth in 2D on Jupiter's moons;
+  - the zoom limits;
+  - the wheel zooms toward the cursor, twice as far a notch;
+  - the outer limit shows all of Sedna's orbit, and the readout is in short
+    form.
+
+### Docs
+
+- **README:** the Our Solar System guide covers the fading orbits and the
+  new zoom range, and the release badge reads 2.10.0.
+- **ARCHITECTURE:** `orbitFrame` and `orbitCurve`, and the `zoomPace` and
+  `zoomLimits3` hooks.
+- **`docs/media/sol-system.webp`** is recaptured with the fading orbits and
+  the short-form zoom reading, and `docs/media/MANIFEST.md` records the run.
+
+## 2.9.0 (11/14/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Gravity's planet types, on Dennis's research. "By mass" had called every body
+under 1.1 Jupiter masses a rocky or an ocean world, alternating by id, so a
+Saturn could be "rocky". His research reference,
+`docs/research/md/PLANETARY_CLASSIFICATION_REFERENCE.md`, now in the
+repository, sets out the five planet classes with the firmest footing, their
+physics and their data. Gravity now uses them.
+
+### Planet classes
+
+- **Five classes**, from the reference's taxonomy:
+  - terrestrial (0.02–1.5 Earth masses);
+  - super-Earth (1.5–10);
+  - sub-Neptune (3–15);
+  - ice giant (10–40);
+  - gas giant (0.15–13 Jupiter masses).
+
+  Then brown dwarfs, from the 13 Jupiter-mass deuterium limit, and stars,
+  from 0.08 solar masses. Rocky and ocean worlds retire as classes: the
+  reference folds ocean worlds into the super-Earth and sub-Neptune
+  profiles. Earth keeps its ocean look as a world of its own.
+- **By mass** follows the reference's boundaries: 1.5 Earth masses; 4.37,
+  where measured worlds turn from bare rock to gas envelopes (Müller et al.
+  2024); 10; 50; and 13 Jupiter masses.
+  - It classes 19 of the reference's 22 benchmark planets as the reference
+    does.
+  - The other three are rocky super-Earths of 4.8 to 8 Earth masses, where
+    mass alone cannot tell rock from an envelope. Super-Earth can still be
+    chosen up to 10.
+  - The threshold now sits at 13 Jupiter masses exactly. It had been 13
+    simulation masses, which is 13.6 Jupiter masses.
+- **Random** draws a class (sub-Neptunes and super-Earths most often, after
+  the reference's occurrence rates), then a mass across the class's range.
+- **Type and mass stay consistent**, as the reference asks of its controls:
+  - choosing a class moves the mass to a typical member's (Earth, LHS 1140 b,
+    GJ 1214 b, Neptune, Jupiter);
+  - a mass dialled out of the class's range hands the type back to By mass;
+  - a body placed with a class always lands inside its range.
+
+  The mass dial now reaches 0.02 Earth masses, so terrestrial planets can be
+  made by hand.
+- **Mergers keep their composition.** Rocky worlds stay rocky, so two
+  super-Earths make a heavier super-Earth, not an ice giant. A world with an
+  envelope keeps it, and the class follows the new mass, never down.
+- **The Solar System** takes the classes too. Mercury, Venus, Earth and Mars
+  are terrestrial, Jupiter and Saturn gas giants, Uranus and Neptune ice
+  giants, and the large moons are moons.
+- **Old saved states.** Bodies typed rocky or ocean are classed again by
+  mass, and moons as moons.
+
+### Physical models in Inspect
+
+- **Radius.** The real radius in the Solar System. Elsewhere, an estimate
+  from the mass along the class's branch of the reference's mass–radius
+  relation (Model 4.4.3):
+  - rock, 1.03 M^0.29 (Otegi et al. 2020);
+  - envelopes, 0.56 M^0.67 (Müller et al. 2024);
+  - gas giants on a cold-giant curve: Müller's slope, through Jupiter, held
+    to the 0.9–1.15 Jupiter radii the reference keeps mature cold giants in.
+    Müller's own height fits hot, inflated giants and would make Jupiter 15 %
+    too large.
+- **Density, gravity and escape speed** from that radius (Model 4.1.2).
+  Gravity is at the surface for rocky worlds and at the cloud tops for
+  giants. The units are SI, or US customary in US.
+  - In the Solar System they match the reference's Table 5.1: Jupiter
+    1326 kg/m³, 25.9 m/s² and 60.2 km/s; Earth 5514 kg/m³, 9.82 m/s² and
+    11.2 km/s.
+  - A sandbox Jupiter comes out at 71,500 km and 59.5 km/s.
+- **Hill sphere** at periapsis (Model 4.1.4). The formula reproduces the
+  reference's 53.1 Gm for Jupiter.
+- **Roche limit** of what a Solar System body orbits, with a note when the
+  body is inside it, as Phobos is inside Mars's.
+- **IAU mass ratio.** A world of a planet class heavier than 1/25 of its
+  star is flagged as a binary companion, not a planet.
+- The Guide explains the classes.
+
+### Fixes
+
+- **Stale host on a paused selection.** The body a selected body orbits was
+  chosen from a source list that only rebuilt on the next step. While paused,
+  a body selected right after a heavier one was added could be measured
+  against the wrong host. `pullHost` now rebuilds the list first.
+
+### README pictures
+
+- **The hero is recaptured.** Its Star system now shows the gas giants the
+  classes make of planets weighing 0.3 to 2 Jupiter masses, where the old id
+  parity had painted some as ocean worlds. The Controls page shows the
+  planet-class buttons.
+
+### Tests
+
+- **New `tests/planets.py`** (19 checks), against the reference's own data:
+  - the 22 benchmark planets by mass;
+  - every class boundary;
+  - the rocky branch within about 3 % of the rocky worlds' radii, the volatile
+    branch on the ice giants, and the cold-giant curve through Jupiter;
+  - Inspect's density, gravity and escape speed for six planets and the Sun;
+  - Jupiter's Hill sphere and the reference's 53.1 Gm;
+  - Phobos inside Mars's Roche limit and the Moon outside Earth's;
+  - US units;
+  - the Solar System's and Star system's classes;
+  - the IAU flag;
+  - eight mergers;
+  - the seven type buttons, the mass dial's reach, and type and mass kept
+    consistent;
+  - old saved states.
+
+  `run_all.py` runs it.
+- **`tests/placement.py`**:
+  - random draws now cover the six classes;
+  - a new check that a chosen class keeps the body's mass in range.
+
+## 2.8.0 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Our own Solar System as a Gravity scene, on Dennis's call to put our home in
+the lab: from the Sun to the moons of Jupiter, the Kuiper belt and beyond,
+with real orbits, masses and sizes, started at noon on 1 January 2000.
+
+### Our Solar System
+
+- **The scene** (`js/labs/solarsystem.js`), in the ecliptic and seen from
+  the north, every body at its real mass and radius:
+  - the Sun;
+  - the eight planets and Pluto, from JPL's J2000 elements, each placed as
+    the barycentre of itself and its moons;
+  - 17 moons in their planets' equatorial planes, set from the IAU poles:
+    the Moon; Phobos and Deimos; Io, Europa, Ganymede and Callisto, in the
+    Laplace resonance; Enceladus, Rhea, Titan and Iapetus; Miranda, Ariel,
+    Titania and Oberon, which go round with Uranus on its side; Triton,
+    which goes backwards; and Charon;
+  - Ceres, Haumea, Makemake and Eris, Sedna, and Halley's comet with its
+    backward orbit;
+  - seeded belts: 80 main-belt asteroids with the Kirkwood gaps left open,
+    30 Jupiter Trojans at L4 and L5, 24 plutinos in the 3:2 resonance with
+    Neptune, 70 classical Kuiper belt objects and 10 scattered-disc objects.
+- **The Moon starts from its true state.** Its mean elements, started as
+  they are, ran the month 1.1 % long, because the Sun swings the real orbit
+  thousands of km about the mean one. It now starts from its geocentric
+  position and velocity at J2000.0 by Meeus's lunar theory (*Astronomical
+  Algorithms*, ch. 47, all 120 terms). The tables were checked against the
+  book's worked example to the last digit, and the month now runs 0.07 %
+  short.
+- **Moons on their own clock.** The integrator splits the forces (r-RESPA).
+  Every pull but a moon's and its planet's is applied in two half kicks per
+  step. In between, each moon and its planet take as many substeps as the
+  fastest moon needs, under their mutual pull alone: Phobos, which turns in
+  under two steps, sets 80. Every other body drifts once per step as
+  before.
+- **Moon links are checked.** A moon's host must be another live body,
+  heavier than the moon, that is not itself a moon. `prepare()` cuts any
+  other link, from a tampered saved state or a merge. Without the check, a
+  self-host held the substeps at their 256 cap, and a cycle pulled the pair
+  twice per substep.
+- **Test bodies.** The belts, Sedna and Halley have no mass. They feel every
+  pull and pull nothing, so their 216 bodies cost 216 × 31 pulls a step, not
+  a share of 247².
+- **Faithful over a simulated year**, as `tests/solar.py` measures:
+  - ten periods within 0.07 % of the real ones, from Mercury to Charon;
+  - the energy error never above 8e-8 (it swings with Mercury's perihelion
+    passages and returns);
+  - Phobos's orbit unchanged to 4e-5;
+  - the Trojans still at L4 and L5;
+  - nothing merged or lost.
+- **Drawn to scale, and findable.** Each world is drawn at its real radius
+  but never smaller than a few pixels, so it is true to size up close and
+  still a dot from afar.
+  - A moon waits inside its planet's disc until a zoom draws them apart, in
+    2D and 3D, and cannot be picked until then.
+  - The zoom reaches from Sedna's orbit to Charon beside Pluto, and in 3D
+    the near plane follows the camera in to a moon.
+  - Saturn's rings sit at their real tilt in 3D.
+  - Moons drop no depth mark in 3D, and the belts' bodies drop none. A
+    mark taller than most of the stage, with its foot out of sight, is
+    left out, so a close look at Jupiter has no line rising from it.
+- **Orbits and Names** switches under Display:
+  - each named body's present (osculating) ellipse about what it circles,
+    drawn in 3D as ribbons that a planet can hide;
+  - names placed so that a moon's never covers its planet's;
+  - the head-up display's callout keeps clear of the names, through a new
+    lab hook, `hudClear`, the boxes of what a lab drew and wants left
+    visible.
+- **Readouts**:
+  - Inspect names what a body circles ("Distance from Jupiter", "Bound to
+    the Sun"), gives its real radius, and measures its tilt from the
+    ecliptic;
+  - the clock reads the date the run has reached;
+  - the hover readout names the body;
+  - the Math page's Kepler check says when a moon turns too fast to follow
+    at the chosen speed.
+- **Speed fix**: when the run falls behind, the offered fix removes the
+  belts' 214 bodies. The general fix, deleting the lightest half, would have
+  taken the small moons with them.
+
+### Fixes
+
+- **Controls**: a quantity on a log scale now shows three significant
+  figures. Fixed decimals showed Gravity's softening as 0.00 AU; it now
+  reads 7.41e-7 AU.
+
+### README pictures
+
+- New `sol-system.webp` for the README's Our Solar System section: the
+  planets out to Saturn in 3D, beside Jupiter followed up close with its
+  moons. `tools/media.py --only sol` captures it.
+
+### Tests
+
+- New `tests/solar.py` (28 checks):
+  - the scene's bodies, its moons' links and substeps, and its sources and
+    test bodies;
+  - orbits and tilts from the elements;
+  - a simulated year stepped one step at a time: ten periods counted by
+    whole turns, so eccentric orbits count true, plus energy, Phobos, the
+    Trojans and nothing lost;
+  - names, moons and floors through rewind and a saved state, and a
+    tampered state's metadata and host links checked;
+  - the date, the softening readout, the hover names, the hidden moons, the
+    head-up display's callout clear of the names, and the switches;
+  - the speed fix;
+  - in 3D: the first frame, the orbits in the scene, moons appearing when
+    apart, the target box and the near plane.
+
+  `run_all.py` runs it.
+- `tests/world.py`: the scene menu check now expects Gravity's eight
+  scenes. The frame key check waits up to 8 s for the camera to arrive
+  home, instead of reading it after a fixed 0.9 s.
+  - Cause: the camera eases on frame time, which the loop caps at 0.05 s a
+    frame, and software WebGL can draw the Waves view at 4 frames a second.
+    Main behaves the same way, reading 104.8 to 109.1 % after 0.9 s.
+  - The bound itself is unchanged: within 8 % of home.
+
+## 2.7.0 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+A head-up display over the stage, on Dennis's call: the stage is the biggest
+thing on the page, but reading any number meant looking away from it, to the
+deck below or the inspector beside it. Now the numbers that matter sit on the
+run itself, like a cockpit HUD, in thin phosphor-cyan lines at an opacity of
+his choosing.
+
+### Head-up display
+
+- **Readings tape** down the left edge (`js/shell/headsup.js`): four key
+  readings per lab under short names (Gravity's energy, drift and virial
+  ratio, Collisions' kinetic energy, RMS speed and PA / NkT, and so on), each
+  with a trend arrow and a short trace from the same samples Telemetry keeps.
+  The text is the very text Telemetry shows at the same tick: one reading of
+  the lab feeds both. States keep their colours: amber for warn, red for crit.
+- **Caution lights** near the top: the warnings and critical notices by
+  title, two on a wide stage and one on a narrow one, with a count of the
+  rest; a critical light's marker blinks unless reduced motion is asked for.
+  They step down when an experiment's banner is showing.
+- **Target box and callout**: selecting an object (a body, a ball, a post, a
+  source, a pendulum or a particle) puts a corner-bracket box on it that
+  follows it each frame, in 2D and 3D, with a leader to a callout of its name,
+  kind and three figures, the one the lab follows first. The callout picks
+  the free side of the box, keeping off the object, the tape, the lights and
+  the overview map; an object off the stage gets a dashed box waiting at the
+  nearest edge. Each lab reports where its object is drawn with `hudTarget()`.
+- **HUD menu** in the top bar, beside Graphics and Units: on or off, opacity
+  at 40, 60, 80 or 100 %, and each part on or off, remembered per browser.
+  **Shift+H** shows or hides the display from anywhere, ahead of the tool
+  letters, so a lab whose tool is H keeps it on the plain key. The keyboard
+  sheet lists it.
+- The display is one layer under every control and never takes a click; it
+  is hidden from screen readers, which get the same figures from Telemetry,
+  Insights and Inspect.
+- On a phone the tape slims, the callout keeps two figures and one caution
+  light shows with its count; a short stage keeps two readings.
+
+### Frame rate
+
+- Every part of the display is its own compositor layer and carries its own
+  opacity. Measured without a GPU: opacity on the whole stage-sized display
+  cost 6 to 9 % of the frame rate; the tape painted together with the status
+  chips, which tick ten times a second, about 5 %; the target box without its
+  own layer, 16 %. As shipped the display costs 1.4 to 3.3 % (Gravity 3D,
+  Collisions, Fluid, over six alternating rounds). No backdrop blur is used;
+  ARCHITECTURE.md records the convention.
+
+### Fixes
+
+- **Collisions**: a scene's balls are numbered from 1 again on every build.
+  The stable ball numbers added in 2.6.0 ran on across scenes, so a 16-ball
+  table could show Ball 276 in Inspect and on the display's callout.
+
+### README pictures
+
+- The hero and the Collisions picture are recaptured, showing the readings
+  tape, and in Collisions the target box and callout on the cue ball.
+
+### Tests
+
+- New `tests/hud.py` (21 checks): the tape against Telemetry in all seven
+  labs, the target box on the object in six labs in 2D and in Gravity in 3D,
+  the off-stage box, a caution light by title, the menu's opacity steps and
+  parts, Escape, Shift+H and its tool letter, settings across a reload, the
+  keyboard sheet, and the phone layout. `run_all.py` runs it.
+- `tests/world.py`: the 3D pick round trip in Collisions failed now and then
+  since 2.4 (errors of 6 to 11, against a limit of 2.5). Its root cause: the
+  Grab tool picks the balls' spheres before the table, so whenever a ball of
+  the moving gas lay under the test point, the pick landed on that ball's
+  surface, a radius away. The check is about the table, so it now measures
+  with the Heat tool, which picks the table, then restores Grab for the
+  checks after it; the limit is unchanged, and the error is now 0.0.
+
+## 2.6.0 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+A refinement release on Dennis's brief for an application-wide sweep and an
+audit of every simulation, one at a time, putting scientific correctness
+first. Each lab was read against its equations, run in the browser and
+fixed where a check, readout or text claimed more than the run showed.
+Nothing visual was added: the frame-rate work of 2.5.0 stands, and the
+glass blur stays out.
+
+### Application-wide sweep
+
+- **Lab tabs on phones.** The tab strip was centred with
+  `justify-content` inside a scroller, so once the tabs overflowed, the
+  first ones (Gravity, Collisions) could not be scrolled to, and at 390 px
+  the strip had 77 px. It is centred by auto margins now, takes its own
+  row at 560 px and below, and keeps the selected tab in view.
+- **Live Math dial ids.** A parameter in two formulas (Gravity's G, Waves'
+  f, Chaos' g, Fields' B and E₀) made two dials with one id; later ones
+  are numbered, so each symbol's label focuses its own dial.
+- **Tool bar on phones.** On a narrow stage the rail becomes a sideways
+  scroller, and at 390 px six labs' bars overflow (by up to 196 px in
+  Waves) with nothing to show it. The side with more tools beyond it now
+  fades out, as the bar scrolls, resizes or changes lab.
+- **Keyboard sheet.** Adds `?` and `Esc`, and how to work the dials.
+- **Dead code.** Removed CSS no markup used (the old slider rows,
+  `.tile-meta`, the icon size modifiers) and the unused `deckPane()`
+  export; comments say dials where they said sliders.
+- Checked and found sound: no unnamed control in any lab or tab, no
+  horizontal scroll or off-screen content at 1440, 1024 or 390 px, and no
+  DOM nodes, listeners or GPU objects leaked across lab and mode switches.
+
+### Gravity
+
+- **Kepler's third law is measured.** The panel restated the period with a
+  permanent "ok". It now times a full turn of the followed planet, in its
+  own orbital plane so tilted orbits count, against 2π√(a³/G(M + m)), and
+  the formula shows M + m as the panel computes it. Measured: 0.006 % from
+  the law in the Kepler scene, under 1 % in the Star system and Tilted
+  orbits, where the other planets perturb the orbit.
+- **The virial check averages over time.** It compared 2K/|U| at one
+  instant, which an eccentric orbit swings far from 1; it now averages K
+  and U over the energy chart's window, as the theorem holds only on
+  average (0.995 to 0.999 over 44 s in three scenes). The experiment
+  averages the same way.
+- **Centre-of-mass frame.** The virial ratio (readout, check, Insight,
+  dataset column, experiment) and whether the system is bound use the
+  kinetic energy in the centre-of-mass frame, so a throw that sets the
+  whole system drifting no longer reads as unbalanced motion.
+- **Circular speed.** The check compares with the softened speed the run
+  uses, and names an eccentric orbit as an ellipse (e = 0.45, 0.75 in the
+  Kepler scene) rather than a miss.
+- Insights give lengths in the chosen units.
+
+### Collisions
+
+- **Inspect stays on its ball.** Erasing a ball moves the last one into
+  its slot, and the selection was an index, so Inspect could show another
+  ball's figures under the old number. Balls carry a stable identity
+  through removals and rewinds; the selection follows its ball, lets go
+  when it is erased and clears on a rebuild.
+- **No more flipping between panes.** A press on empty table added a ball
+  and cleared the selection, so adding and throwing in turn flipped the
+  instruments between Telemetry and Inspect. Adding a ball now leaves the
+  selection alone.
+- **Hard-disc pressure.** A sweep of the running box from φ = 0.015 to
+  0.53 found PA / NkT within 1 % of Henderson's equation of state,
+  (1 + φ²/8) / (1 − φ)², up to φ = 0.18 and 4 % up to 0.53, mixed ball
+  sizes included, where the old 1 + 2φ was 4 % short at φ = 0.12 and 21 %
+  short at 0.26. The check, Insight and Math page use it, and the reading
+  averages about five seconds of wall impacts instead of two.
+
+### Fluid
+
+- **Density checks what the method promises.** A settled tank rests at
+  about 0.90 ρ₀ throughout, with gravity or without, because near-pressure
+  holds neighbours apart; the old check set the mean against ρ₀ and passed
+  only on a 12 % tolerance. It now sets the densest tenth against the
+  median, the evenness that incompressible means here (1.05 settled).
+- The pressure check says when nothing is squeezed or the liquid foams,
+  instead of giving a negative excess, and both checks wait for liquid.
+- An idle re-measure found the solver step allocates nothing; the earlier
+  reading was warm-up under load.
+
+### Waves
+
+- The phased-array formula, its readout, Insight and check apply only to a
+  row of like sources, evenly spaced and started together, and say so when
+  sources placed by hand or with Random sources break the row.
+- The fringe check asks for the scene's lone plane wave.
+- A beam angle near zero is judged in degrees: Live Math checks can name a
+  scale for a theory that may be zero, where a share of zero means nothing.
+
+### Chaos
+
+- **The horizon is forecast, not fitted.** The check took λ from the same
+  separation at the moment the copies parted, so its prediction equalled
+  the measurement by construction. λ is now the least-squares growth rate
+  of ln δ; halfway to parting on a log scale the horizon is forecast and
+  kept, and the check sets that forecast beside the moment the copies part
+  (7 to 26 % apart in the chaotic scenes at small δ₀, tolerance 35 %).
+  Regular motion gets no forecast. Rewind and saved states keep it.
+- Energy values say they are per kilogram of the upper bob.
+
+### Cloth
+
+- The Wind control says the push averages 0.62 of the setting, with gusts
+  about it; the speed-cap Insight gives its limit in the chosen units.
+- The stretch check gives the mean beside the peak and says the peak
+  gathers where the cloth hangs from a pin.
+
+### Fields
+
+- The E × B check measures the drift by guiding centres, x + v_y / ω, so
+  particles of other charge-to-mass ratios count too (39.98 against
+  40.00 px/s with a mixed set).
+- The cyclotron and drift experiments give distances in the chosen units.
+
+### Tests
+
+- `tests/shell.py`: `fps_recovers` waited a fixed 3 s and asked for 1.5
+  times the loaded rate, which an idle renderer without a GPU could not
+  reach in time. It counts a hundred frames after the load stops and holds
+  the meter to the rate those frames ran at.
+
+## 2.5.0 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+A notebook wired to the simulations, and a page with light in it, on
+Dennis's call for more interactive Math and Guide pages, less empty space,
+new features where they help, and a subtle sheen, texture and glass. Then,
+on his further call: compact dials in place of the long sliders, random
+placement in every lab that places things, and new parameters.
+
+### Live Math
+
+- Formula cards carry live panels (`js/shell/livemath.js`): the values
+  their symbols have in the run now, sliders for the parameters they contain
+  (the same settings as Controls, which follow along), a check that sets the
+  formula's prediction beside what the simulation measures, and plots.
+- Every lab is wired. Among the checks: Collisions' mean speed against the
+  Rayleigh curve's σ√(π/2) and PA / NkT against 1 + 2φ; Gravity's circular
+  speed and the virial ratio; the double slit's fringe spacing against
+  λL/d, measured on the detector; the phased array's beam angle; the
+  pendulums' predictability horizon against when the copies actually part;
+  the E × B drift, measured as displacement over a full cyclotron period.
+- Plots: the speed histogram against Maxwell–Boltzmann, the fluid's
+  densities around rest, the detector's intensity, the pendulums'
+  separation.
+
+### Guide
+
+- The lab's tools and views as cards (icon, key, what a click does) that
+  pick them, and its scenes as cards that load them, marked as they change
+  however they were chosen (`js/shell/guide.js`); the lab's notes and the
+  navigation help follow.
+
+### Library
+
+- Capture cards at the top: record a clip, record a dataset or save the
+  state with one press. Each says what it will keep for the lab (the
+  dataset's columns, the video quality) and shows its progress while
+  recording.
+
+### Inspect
+
+- Every figure keeps its history since the selection began, as a
+  sparkline, and a focus chart fills the rest of the pane with one figure
+  over time: the one the lab names (a ball's speed, a body's distance, a
+  pendulum's lower angle), or whichever is clicked.
+
+### Controls: thumbwheel dials
+
+- Every number on the Controls page is a compact dial instead of a long
+  slider (`js/shell/dial.js`): a ridged wheel with the value set in its
+  middle, a chevron at each end and a hairline for the range with the
+  scene's mark. Drag the wheel sideways (Shift for fine), tap either side or
+  hold a chevron to nudge it, scroll once it has focus, use the arrow keys,
+  or click the value to type one.
+- Dials sit in a grid of cards, two across in the inspector, with each note
+  held to two lines and given in full as its tooltip. The Math page's
+  parameters use the same dial.
+- A native range input stays under each wheel, so the keyboard, screen
+  readers and every listener work as before; a control that restarts the run
+  restarts it once per gesture.
+
+### Random placement
+
+- A **Random** dice under the tools on the stage rail, a switch in
+  Controls and a card in the Guide, in every lab that places things, all in
+  step.
+- **Gravity**: every body now has a planet type (rocky, ocean, ice giant,
+  gas giant, brown dwarf or star) with its own colour in 2D and its surface
+  in 3D, kept through mergers (which grow into a heavier class when they
+  cross its mass), rewind and saved states. Random draws a type by its odds
+  and a mass in its range; the throw preview shows the body that will fly.
+- **Collisions**: random ball sizes, 4 to 24 px, and so random masses.
+- **Fluid**: random post sizes; the ring under the pointer shows the next
+  post.
+- **Waves**: each new source gets its own frequency, from half to twice f,
+  and a random phase; Inspect shows a source's own frequency.
+- **Fields**: each charge gets 1 to 4 units, and each launched particle a
+  random charge-to-mass ratio and sign.
+
+### New parameters
+
+- Gravity: **Type of new bodies** (by mass, or any planet type) and **Speed
+  of dropped bodies**, in times the circular speed (1× circles, √2 escapes),
+  also a dial on the Math page's circular-speed formula.
+- Fluid: **Radius of new posts**, in a new New posts section.
+- Fields: **Size of new charges**, 1 to 5 units.
+- Cloth: **Gustiness**, how much the wind rises and falls about its mean, and
+  **Ball size** for the Ball tool.
+
+### Design
+
+- The page has a fine grain and soft cool, warm and violet light behind
+  everything; tiles carry a faint cool light at the top and a sheen along
+  their top edge, and cards inside them catch a faint highlight.
+- The tiles are opaque and unblurred. A backdrop blur, translucency and a
+  diagonal sheen were measured at under half the frame rate where the page is
+  drawn without a GPU (5 fps against 11 for 2.4.1 in the test browser), for a
+  difference the soft light behind them barely showed. Each tile is one
+  gradient with its sheen as an inset shadow, and the tiles, gauges and
+  Inspect rows use plain-colour stops: a `color-mix()` stop sends the
+  gradient through Oklab interpolation, which cost another tenth of the frame
+  rate. The page now draws as fast as 2.4.1.
+
+### Fixes in this release
+
+- The site check (`npm run site`) read the `url(#n)` filter reference inside
+  the grain's inline SVG as a missing file; quoted CSS `url()` values are now
+  read whole.
+- Choosing a tool or view, by key, rail or card, marks the Guide's cards at
+  once instead of at the next panel refresh, which could lag by a second
+  where frames are slow.
+
+### New test suites
+
+- New `tests/notebook.py`: live panels in every lab, live dials kept in step
+  with Controls, Collisions' and Gravity's checks agreeing with the run, the
+  Guide's cards, the Library's dataset card, and the Inspect focus chart.
+- New `tests/placement.py`: the dials' drag, tap, chevron, wheel, keys and
+  typing, one restart per gesture; the dice, switch and Guide card in step;
+  random draws in every lab within their ranges; Gravity's chosen type, drop
+  speed and types kept through rewind and saved states; the new parameters.
+- `tests/shell.py` taps the thumbwheels where it used to click the sliders.
+- `tests/nav.py` and `tests/capture.py` wait for the end state of the wheel
+  zoom, the frame animation, the camera follow and the rewind history
+  (`view.get().moving` now says when the 2D camera is still easing) instead
+  of a fixed time; on a renderer without a GPU the fixed waits could run out a frame
+  early, on 2.4.1 as well (key 0 failed there in the test browser). The
+  assertions are unchanged.
+
+## 2.4.1 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+The README's badges regrouped on Dennis's report that they broke up its
+flow: ten badges in two rows under the tagline wrapped unevenly on GitHub,
+leaving the coffee badge alone on a third line between the tagline and the
+links.
+
+- One row of four under the tagline: live demo, Pages status, release and
+  licence, the badges about the project itself.
+- The stack badges (ES modules, three.js, KaTeX, Playwright) open the Stack
+  section they describe; the Node.js badge is dropped, since Quick start
+  already states the version.
+- The coffee badge signs off the Credits section, above the signature.
+- Release 2.4.1 in the badge, `package.json` and `package-lock.json`.
+
+## 2.4.0 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+One interaction architecture for the whole workspace, on Dennis's brief for
+viewport navigation, the Chaos views and an exploration workspace, plus the
+real-world units he asked for with simulation pixels kept as an option.
+
+### Stage rail
+
+- The gizmo moved around between labs because the rail was centred on the
+  stage edge and its length depends on the lab's tools. It now hangs from the
+  top-right corner at a fixed offset: **Camera** (axis ball, zoom, pan,
+  frame) sits in the same place in every lab and view, followed by the lab's
+  **Tools**, **View** and **This scene** groups.
+- Tools (what a click does) and views (what the stage shows) are separate
+  radio groups with separate state keys, each with the full keyboard
+  contract: one tab stop, arrows move and select, Home and End jump. **V**
+  steps through a lab's views. View options carry their names; at 720 px and
+  below the rail becomes a bottom bar of icons, and short stages drop the
+  captions and then the axis ball.
+- Axis dots keep their size and gain larger hit targets; there is no −Z dot
+  because the camera never goes below the floor every scene stands on.
+- Waves' Displacement and Intensity are now the rail's **Height** and
+  **Intensity** views.
+
+### Chaos views
+
+- **Pendulum**, **Phase map** and **Both**, switched from the rail or with V,
+  never restart the run or clear its trails; each view lays itself out at
+  once and frames the camera for its own composition.
+- The map is labelled for what it is: the (θ₁, θ₂) projection of the 4-D
+  state (θ₁, θ₂, ω₁, ω₂), on which paths may cross. The Math page says the
+  same.
+- The floating torus was the configuration space the square wraps onto, with
+  the same paths; it was meaningful but sat on the screen's frame as an
+  unexplained ornament. It is now the Phase map view's companion, in 2D and
+  3D: a labelled torus beside the map with a faint lattice, the two seams
+  where the map's edges were glued (θ₁ = ±180° in amber, θ₂ = ±180° in
+  cyan), and every copy's path, unbroken. In 3D it stands on its own turned
+  column, its glass toned down so it no longer glares. Both drops it, since
+  the pendulum fills that place.
+- Clicking a dot on the map or a pendulum on the stage selects that copy in
+  every view (dashed ring and number on the map, the pendulum and the
+  torus) and inspects it: angles, spins, energy, position, its starting
+  offset and its distance from the front copy. A front bob still drags; a
+  click without moving selects it. In the Phase map view the start preview
+  shows the pose itself.
+
+### Instruments deck
+
+- Three panes over one header: **Telemetry** (gauges and the scope),
+  **Inspect** (the selected object) and **Insights** (diagnostics with fixes
+  and the frame-timing strip, in place of the floating sheet). The top alert
+  and its fix stay in the header in every pane.
+- Compact, standard and tall presets on one button, and a grip on the top
+  edge that drags, or steps with the arrow keys, to any height; Enter
+  restores the standard height. A deck too short for a plot keeps its
+  readings.
+- The first readings of each lab lead with larger figures, a row may be
+  marked derived, and units sit in a smaller face, so a narrow gauge keeps
+  both the figure and its unit.
+
+### Inspection
+
+- Inspect is read-only: figures update live and settings stay in Controls.
+  The card offers only actions on the object itself. A new selection opens
+  the pane; clearing it returns to the pane that was open.
+- Any numeric figure plots under Telemetry as that object's own series, in
+  its own lane beside the readings; history is never presented as replay
+  beyond what the rewind keeps.
+- New: Fluid's posts (any tool but Obstacle selects one; figures measured
+  from the liquid around it; remove) and Waves' sources (a click selects
+  instead of deleting; frequency, wavelength, phase, drive, intensity;
+  remove). Every lab's empty pane says how to select in it.
+
+### Units
+
+- A **Units** menu (button or **U**): Metric (SI, the default), US customary
+  or Simulation. Readings, controls, typed values, inspected figures, chart
+  labels and the scale bar follow it; the simulations never change.
+- Scales: Fluid, Collisions, Cloth and Fields share 1 px = 1.09 cm, so the
+  default gravity of 900 px/s² is 9.81 m/s². Waves uses 4 mm per cell, a
+  ripple-tank scale (60 cells/s is 24 cm/s). Chaos computes in metres
+  already. Gravity is astronomical: 1 AU is the Star system's third orbit
+  around a one-solar-mass star, so a year is 4.4 simulated seconds at G = 1×,
+  speeds read in km/s and masses in solar, Jupiter or Earth masses, and the
+  HUD clock adds days or years.
+- Datasets keep the lab's own units and record the scale beside them.
+
+### Tests and tools
+
+- New `tests/workspace.py`: the rail, views, Chaos's three views and shared
+  selection, the deck's panes, sizes and grip, post and source inspection,
+  and the unit systems. The other suites follow the new deck and units.
+- `tools/media.py` captures Chaos in its Both view.
+
+## 2.3.1 (11/10/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+The README's pictures, captured on Dennis's call in the cloud session he
+switched to for it, rather than on his own machine as 2.3.0 planned.
+
+- All nine pictures are in `docs/media/`: the banner, the workspace hero,
+  six labs in 3D (Chaos in its new phase view) and the 2D and 3D pair of
+  the double slit, 840 KB in all. `MANIFEST.md` gives each one's size and
+  records the run.
+- The software renderer was never the obstacle: 2.3.0 had already fixed
+  the screenshots that hung. Two things remained. `tools/media.py` settles
+  each picture on 0.6 s of frames instead of 1.2 s, which halves the time
+  every 3D page takes in software WebGL, and the Chaos setup script, whose
+  second line was not an f-string, no longer reaches the browser with
+  doubled braces. `--only` now takes single gallery labs, which let the run
+  resume at Chaos instead of starting over.
+
+## 2.3.0 (11/09/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+An interaction pass on Dennis's direction: make the Chaos phase space
+something you can see and use, give the controls a more intuitive and
+cohesive structure, stop Fluid's obstacles vanishing when a parameter
+changes, and smooth out the quirks found along the way.
+
+### Chaos: the phase space, rebuilt
+
+Dennis found the Phase Space view extremely hard to read or use. It
+replaced the pendulum with a flat plate of faint dots, the 3D torus beside
+it was a ghost, and nothing tied a dot to a pose.
+
+- **The pendulum stays.** The view is now split: the pendulum on one side,
+  its map on the other. Arcs on the pendulum draw θ₁ in amber at the pivot
+  and θ₂ in cyan at the elbow, the same colours as the map's axes, which
+  read in degrees.
+- **The energy landscape.** Behind the map is the potential energy
+  V(θ₁, θ₂): a dark basin where both arms hang, lighter where they stand
+  up. A glowing curve marks V = E, the fence the front pendulum's energy
+  cannot cross, traced by marching squares, and the region beyond it is
+  hatched. Regular motion now visibly traces a figure inside its fence;
+  chaos fills it. With enough energy to flip both arms the map says the
+  whole torus is open.
+- **A preview before you click.** Pointing at the map shows a dashed ghost
+  of that pose on the pendulum, the energy curve that start would have, and
+  its angles. A click or drag starts every copy there, and the bobs can be
+  dragged in both views.
+- **Readable paths.** Trails are lines that fade with age and break where a
+  path wraps across an edge; the front copy is a large ringed dot; matching
+  arrows on opposite edges show that the square is a torus.
+- **In 3D**, the dial follows the pendulum and stays live, the map is a
+  brass-framed screen on its own walnut stand, and a glass torus rests on
+  top with the same paths turning slowly around it. The screen's face lies
+  exactly over the map on the simulation plane, so clicks and the preview
+  work as in 2D.
+
+### Controls in sections
+
+On Dennis's call for a more intuitive, elegant and cohesive layout, the
+Controls page is no longer one long list of sliders.
+
+- Each lab declares its sections: Setup or Starting conditions, Physics,
+  Forces or Medium, New bodies, balls or particles, Sources, Fabric,
+  Display, View. Each has a glyph and folds away, remembered per lab.
+- A section shows **Reset** as soon as one of its values leaves the
+  scene's, and sets them all back in one step.
+- A section whose changes restart the run says so once, replacing the
+  "Restarts the scene when released" note under individual sliders.
+- Switches share a grid under their section with shorter names, the full
+  wording kept as a tooltip.
+- Actions such as Shake the box, Clear trails or Restart from these angles
+  are quick actions at the top, instead of below every slider.
+
+### Fluid keeps its posts
+
+Dennis reported that placing obstacles in the 3D tank and then changing
+Particles removed them. Every rebuild started from the scene as written,
+discarding anything placed by hand. A rebuild a parameter asks for now
+carries the user's edits through the lab's `keep()` hook, and Fluid places
+the kept posts before it pours the liquid, so no particle starts inside
+one. Loading a scene, Reset and recovery still start clean. Rewind is
+unchanged: going back to before a post was placed removes it, because a
+replay restores the world as it was.
+
+### Smoothed along the way
+
+- Rounded rectangles on the canvas (the scope's lanes, the map's preview
+  label) fall back to plain ones where the browser lacks `roundRect`, as
+  Firefox did before 112, inside the supported range.
+- `tools/media.py` frames each picture after its app page closes and clips
+  page screenshots instead of waiting for elements to settle, which never
+  happens under a fake clock on a busy software renderer. A headless
+  software capture of the Ultra tier still proved too slow to finish in the
+  session that built this release, so on Dennis's call the pictures are
+  captured on a machine with a GPU: `--headed` renders there, and
+  `docs/media/MANIFEST.md` lists every picture and how to make it. The
+  Chaos picture shows the new phase view.
+
+## 2.2.0 (11/09/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+A presentation and delivery pass on Dennis's direction: lift the look of
+the documentation with screenshots, thematic borders and badges, verify and
+harden the GitHub Pages build, and credit digiSpace Studio in the page. The
+simulations are unchanged.
+
+### Documentation
+
+- The README opens with a banner built from a live 3D render, two rows of
+  badges in the playground's palette, and a framed screenshot of the
+  workspace. A gallery shows six labs in 3D, a pair shows one moment of
+  the double slit in 2D and 3D, and new sections cover deploying, the
+  documentation set and the credits.
+- Every picture is captured from the playground itself by the new
+  `tools/media.py` (`npm run media`) and framed in the app's own tokens:
+  an amber-to-cyan border, a title bar in Raleway with the lab's glyph and
+  the status colours as window dots, and transparent rounded corners. They
+  are WebP files in `docs/media/`.
+- The documents share a navigation line. ARCHITECTURE.md gains a
+  Deployment section with a diagram of the pipeline, and recipes for the
+  README pictures and for new CDN hosts.
+- Corrected along the way: `package.metadata.md` still gave the version as
+  2.0.0 and the Node.js floor as 18; the workspace and responsive
+  stylesheet headers described the pre-2.1 bento grid and breakpoints that
+  no longer exist.
+
+### GitHub Pages
+
+The site was published by GitHub's branch deploy, which ran the whole
+repository through Jekyll and served the tests, tools and package files
+beside the page, with nothing checked first.
+
+- `.nojekyll` makes the branch deploy publish files as they are.
+- `tools/site.mjs` (`npm run site`) stages only what the browser loads into
+  `_site/` and walks every reference from `index.html` through the
+  stylesheets and modules. It fails on a missing file, a letter-case slip,
+  a root-absolute path that would break under the `/physics-playground/`
+  project path, an unpinned import map entry, or a CDN host that
+  `vendor/VENDOR.md` does not list. Its first run found that
+  `js/render/gl.js`, a WebGL program helper, was never loaded:
+  `fluid-gl.js` compiles its own shaders. The dead module is removed.
+- `.github/workflows/pages.yml` runs `npm ci`, lint, check and site on every
+  push and pull request, and deploys the verified `_site/` from `main` once
+  the repository's Pages source is set to GitHub Actions. Until then it
+  verifies, and its run summary says how to switch. Permissions are
+  read-only except in the deploy job, deploys never cancel each other, and
+  every job has a timeout.
+- `package-lock.json` pins the dev tools, so the workflow installs exactly
+  what was tested, with the npm cache keyed to it.
+- `npm run verify` now includes the site check, so the local gate and the
+  workflow's are the same.
+
+### The colophon
+
+On Dennis's request the page now credits its makers: "Brought to you by
+digiSpace Studio ✦ Made with epic amounts of coffee by Dennis Smaltz",
+with the orbit mark and a coffee cup from the same Material Symbols set as
+every other icon. It sits in its own row under the console, so it never
+overlaps the stage; it stacks on phones and steps aside in focus mode.
+
+## 2.1.0 (11/06/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+An audit of the whole project, then a 3D mode on Dennis's direction: two
+global modes, a realistic rendered environment for every lab held to his
+standard that beautiful blobs are fine and amateur ones are not, and a
+graphics tier system. Every finding was fixed, on his standing instruction
+not to pause for permission or leave open flags.
+
+### Two modes
+
+- **2D** is the flat view of every lab. **3D** stands each lab in a studio as
+  a physical apparatus. The switch is global, on key Z, and is remembered. It
+  replaces the per-lab 3D orbit view and Relief 3D.
+- The simulation does not change between modes. Tools, rewind, video, datasets
+  and saved states work in both: a click travels by ray onto the simulation
+  plane, and a frame is composited into the same stage canvas.
+- If 3D cannot run, the workspace stays in 2D and says why. A lost WebGL
+  context drops to 2D until it returns; a scene that throws sends only its own
+  lab back.
+
+### The world
+
+- One three.js engine shared by all seven labs: HDR target with MSAA, bloom,
+  ACES tone mapping and a film grade. No model or texture is downloaded: the
+  softbox lighting, wood, stone and brushed metal are all generated.
+- A studio with soft shadows, a polished floor with a real blurred planar
+  reflection, and a backdrop the floor dissolves into.
+- **Gravity**: open space with a baked nebula, plasma stars with coronas, and
+  procedural rocky, ocean and ringed gas worlds.
+- **Collisions**: a slate air table in a walnut and brass frame, which tilts
+  with gravity so the pile has a reason to pile.
+- **Fluid**: a glass aquarium. Particles become a density field, ray marched as
+  a thick bead with refraction, absorption, meniscus, foam and caustics.
+- **Waves**: a walnut ripple tank with projected caustics, slits that rise out
+  of the water, brass dippers, and a screen that graphs the fringes.
+- **Chaos**: a slate dial in a brass bezel. The phase view threads the same
+  paths around a glass torus, which is what the wrapped square really is.
+- **Cloth**: woven fabric on a gantry, posts, a flagpole or a rail. The solver
+  stays planar; the folds are a stated visual relief.
+- **Fields**: a black glass bench with the potential as a relief of light.
+
+### Instruments
+
+On Dennis's call that the chart, readouts and diagnostics took more room than
+they gave back, the three tiles became one, and the stage grew.
+
+- Every reading is a tile with a sparkline. Clicking one plots it, up to four
+  together, on a shared time axis.
+- The plot is live: hover to read any moment, click or drag to rewind to it,
+  wheel to zoom the time window.
+- Diagnostics are a status pill. The top alert and its fix stay in the header,
+  and the full list opens on demand.
+
+### The console
+
+On Dennis's call that the workspace was mostly empty boxes and read as
+underdeveloped, the layout was rebuilt around the stage.
+
+- One large stage, an instruments deck beneath it and a full-height Inspector
+  beside them, replacing the Scene, Tools, Parameters and notebook tiles.
+- Scenes are a dropdown in the stage title. Tools moved into a rebuilt gizmo,
+  grouped with the view controls and given room, with tooltips naming each tool
+  and its key.
+- Transport, speed, the rewind timeline and capture share one player bar.
+- The Inspector holds Controls, Experiments, Guide, Math and Library as tabs.
+- **Details card**: clicking a body shows it with live stats. Gravity adds its
+  orbit, computed as two-body elements about the heaviest other body, and a
+  portrait rendered at full detail by the scene.
+- Readings are stat tiles with larger values, room to breathe and sparklines.
+- The scope draws each reading in its own lane on one time axis, in a palette
+  validated for colour-blind separation on the dark surface, and a reading keeps
+  its colour when another is removed.
+
+### Type and labels
+
+On Dennis's call that the old stack read as elongated, Raleway and JetBrains
+Mono replace Instrument Serif and IBM Plex. Raleway is set with lining figures,
+because its default numerals bounce on the baseline, and JetBrains ligatures are
+off, so symbols stay as typed. Faces load before a 3D scene paints text into its
+textures.
+
+Also on his call, labels now name what they measure: Distance became Distance
+from the star, and Speed became Speed relative to the star. Orbit figures read in
+plain terms, with the formal name in a hover: Time for one orbit, Orbit size,
+Orbit shape, Orbit tilt.
+
+### Moving around in 3D
+
+Dennis reported the Collisions camera as all over the place. The cause was
+shared by every plane lab, and the tall, wide table showed it worst.
+
+- Zooming out pushed the orbit pivot away from the cursor with no limit, so a
+  few wheel moves left it far off the apparatus and an orbit swung the scene
+  across the stage. The pivot now stays on the apparatus, and zooming out
+  retraces to the home view.
+- The first pan jumped, because the home target sat outside the pan limits.
+- Panning a tilted view lagged the pointer; the plane now slides one to one.
+- Any resize threw away the user's angle; now it only rescales the view.
+- Dragging the empty space around an apparatus orbits, as a 3D viewer should.
+- Chaos orbits all the way around, on Dennis's call to see the model front and
+  back.
+
+### Graphics tiers
+
+- Ultra, High, Medium, Low and Lite set resolution, antialiasing, shadows,
+  reflections, post effects and mesh detail, on Dennis's call for a tier
+  system. A Graphics menu shows the detected device and what a tier costs.
+- Auto starts from the GPU and adapts to the frame rate. A step down that buys
+  nothing is undone, because the limit is then the solver or the display.
+
+### Fixes from the audit
+
+No integrator was wrong: leapfrog, Boris, Verlet, the SPH relaxation, the wave
+equation and the pendulum equations all checked out against analytic results.
+
+- Replay is now exact. Float32 snapshots and an unseeded random stream in the
+  fluid walls let a rewound run drift by hundreds of pixels; every scene now
+  replays to zero difference.
+- A stage resize silently restarted Waves, Fluid and Cloth, erasing painted
+  walls, obstacles, tears and rewind history. Worlds now keep their size.
+- Datasets kept discarded rows across a rewind and could be filed under the
+  wrong scene. They are now one timeline with their true scene and rate.
+- Experiments could finish themselves: two were timers, one completed from the
+  cloth's own weight, others read sliders instead of the waves. Each now
+  measures its claim, and each was driven to completion through the interface.
+- The wave absorbers leaked enough to dim the central double-slit fringe.
+- Energy readouts no longer divide by an arbitrary zero, follow edits to the
+  charges, survive a rewind across changed parameters, or lose numerical gain
+  when bodies are culled. Inclination no longer folds retrograde orbits.
+- The FPS and real-time meters capped their own reading, so a slow machine
+  reported itself healthy.
+- Shift-drag pans in 3D as documented; Space plays and pauses after a mouse
+  click; held keys act once; CapsLock no longer swaps b and Shift+B; pressing a
+  lab key mid-throw cancels the throw instead of committing it.
+- Sliders refresh the controls that depend on them; keyboard focus survives
+  rebuilt lists; saved states restore the right scene header and world size.
+- Stored clips leave memory once persisted, failed uploads leave no orphaned
+  assets, and read-only artifacts no longer report a delete that did not
+  happen.
+- The shell no longer names a lab anywhere, which the architecture always
+  claimed.
+
+### Tests
+
+Four of the six browser suites had no assertions and could only fail on a
+crash. All now assert, a suite with no marks fails, and two suites are new:
+`shell` for these regressions, and `world` for the 3D mode, its failure paths
+and a resource soak.
+
+## 2.0.0 (11/05/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Fourth pass, on Dennis's direction to implement the recommendations from
+the previous review, give the growing codebase a proper separation of
+concerns and a formal stack, bring in third-party CDNs for the heavy
+lifting, use Google icons for a cohesive look, and consolidate the page
+into a sectioned layout. He chose the bento workspace and the project
+folder.
+
+### Stack and structure
+
+- The 5,300-line single file becomes `index.html`, 42 ES modules and 8
+  stylesheets, with no build step: `js/core` (pure helpers), `js/render`
+  (GPU renderers), `js/labs` (one module per lab), `js/shell` (the
+  workspace) and `js/main.js`, which wires the shell in a fixed order.
+  Physics is unchanged: a parity run after the split matched the single
+  file exactly (gravity, collisions and capture datasets).
+- Third-party code through an import map, pinned: three.js 0.187.0 and
+  KaTeX 0.19.1 from jsDelivr, Material Symbols Rounded and the text faces
+  from Google Fonts. KaTeX's stylesheet and fonts are vendored because the
+  artifact host only allows fonts from Google or the page itself.
+- Tooling: `package.json` scripts, a zero-dependency dev server, ESLint,
+  `tools/check.mjs` (headers, changelog bounds, icon subset, syntax) and
+  the Playwright suites with a runner.
+
+### Layout and look
+
+- Bento workspace: the stage tile with its transport and rewind timeline;
+  Scene, Tools and Parameters tiles; a bottom bay with the chart,
+  readouts, diagnostics and a notebook (Experiments, Guide, Math,
+  Library). Focus mode (F) and a hideable bay (Shift+B).
+- Material Symbols Rounded throughout: lab glyphs with small animations,
+  tool, transport, capture and alert icons. The font request is subset to
+  the 69 glyphs in use.
+- Formula cards typeset with KaTeX instead of hand-built HTML.
+- The stage keeps one size whatever lab or scene is loaded. Before, a long
+  scene name could wrap the stage header, and the seven-lab rail could
+  widen the page at 1280 px; both changed the simulation's world size.
+
+### New features
+
+- **Fields & charges lab** (key 7): point charges with a potential map,
+  marching-squares equipotentials, traced field lines and a vector grid;
+  test particles under the Lorentz force with the Boris pusher; uniform
+  electric and magnetic fields with a gradient; six scenes (dipole,
+  quadrupole, parallel plates with a beam, cyclotron motion, E × B drift,
+  grad-B drift); add, move, launch, probe and erase tools; a particle
+  energy chart; full rewind, datasets, tracks and saved states.
+- **3D gravity with orbital tilt**: the N-body solver carries z and vz in
+  every sum, and flat scenes still step bit-for-bit as before (checked to
+  zero difference). A Tilted orbits scene, a tilt control for new orbits,
+  an inclination readout, and z columns in datasets and tracks.
+- **3D orbit view** for gravity with three.js, loaded on demand: lit
+  spheres, glowing stars with bloom, fading trails, drop lines to the
+  orbital plane, a polar grid and a starfield, on the same orbit camera,
+  axis ball and tools as the wave relief. If three.js cannot load, the lab
+  says so, disables the switch with the reason and stays flat.
+- **Guided experiments**: 15 experiments across the seven labs, each with
+  a scene, goal, steps and a live check; a stage banner tracks progress
+  and finished experiments are remembered.
+
+### Fixes
+
+- New captures were filed into a Library page that might be hidden; the
+  Library tab now shows a count and marks new items.
+- Renaming a library item could send the first keys typed to the stage
+  shortcuts, because the field took focus a frame late.
+- Switches could not show why they were disabled; they now carry the
+  reason underneath, as sliders already did.
+- Material Symbols are shipped as decorative glyphs with their names
+  hidden if the font cannot load.
+
+## 1.3.0 (11/05/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Third pass on Dennis's call for mass and geometry in the bodies and
+controls in the canvas. Adds a shared camera for every lab (wheel zoom at
+the cursor, middle, right or Space-drag pan, pinch on touch), a stage
+gizmo with zoom, pan, frame, an overview map and a scale bar, and a WebGL
+2 Relief 3D view of the ripple tank with an orbit axis ball and picking.
+Bodies gain volume: star-lit planets with click-to-follow, spinning discs
+with Coulomb friction, steel pendulum bobs sized by mass, and shaded cloth
+that shows folds and its lining.
+
+## 1.2.0 (11/05/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Sidebar restyle on Dennis's call that it read too dense: roomier spacing
+and line height, equations typeset as stacked fractions in their own
+scrollable formula cards, ruled readout wells, a tiered transport with a
+contextual rewind hint, and a storage meter in the Library.
+
+## 1.1.0 (11/05/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Second pass on Dennis's direction: usability, interaction, features,
+styling and performance. Adds a frame-time budget, live diagnostics with
+one-click fixes, a stage tool dock, resettable and typeable sliders, a
+resizable panel, gravity field view, gas pressure, fluid obstacles, a
+phased array, phase space and a cloth collider. Mid-pass, Dennis asked to
+capture runs he could not get back: added rewind history, video clips,
+datasets, saved states and a durable library. On his call that the fluid
+read as a pixelated blob, it now renders as a GPU liquid surface. Fixes
+the cloth runaway he caught at extreme wind. The header follows the
+doctype because the artifact host rejects pages that do not begin with it.
+
+## 1.0.0 (11/05/2026)
+
+[dendogg + Anthropic - Claude Opus 5.5]
+
+Initial build to Dennis's brief: six interactive labs (gravity,
+collisions, fluid, waves, chaos, cloth) on one shared loop, panel and
+chart layer.
+
+<!-- ︻デ═─── ✦ ✦ ✦ | Aim Twice, Shoot Once! -->
