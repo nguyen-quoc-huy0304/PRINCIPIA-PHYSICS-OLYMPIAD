@@ -53,11 +53,21 @@ test('advanced formula supplement has 123 unique documented equations and is loa
   assert.ok(html.indexOf('principia-advanced-formulas.js') < html.indexOf('principia-physics-reference.js'));
 });
 
-test('complete formula catalog combines base, expanded and advanced rows without duplicate IDs',()=>{
+test('complete formula catalog combines 108 base, 153 expanded and 123 advanced rows without duplicate IDs',()=>{
   const advanced=fs.readFileSync('assets/js/principia-advanced-formulas.js','utf8');
-  const rows=JSON.parse(advanced.match(/window\\.PrincipiaAdvancedFormulaRows = (\\[[\\s\\S]*\\]);/)[1]);
+  const advancedRows=JSON.parse(advanced.match(/window\\.PrincipiaAdvancedFormulaRows = (\\[[\\s\\S]*\\]);/)[1]);
+  const groupBlock=src.slice(src.indexOf('const groups = ['),src.indexOf('const phenomena = ['));
+  const baseIds=[...groupBlock.matchAll(/\\['([a-z0-9-]+)','/g)].map(match=>match[1]);
+  const expandedMatch=src.match(/const expandedFormulaRows = (\\[[\\s\\S]*?\\]);\\n  const expandedFormulas/);
+  assert.ok(expandedMatch);
+  const expandedRows=JSON.parse(expandedMatch[1]);
+  const ids=[...baseIds,...expandedRows.map(row=>row[0]),...advancedRows.map(row=>row[0])];
+  assert.equal(baseIds.length,108);
+  assert.equal(expandedRows.length,153);
+  assert.equal(advancedRows.length,123);
+  assert.equal(ids.length,384);
+  assert.equal(new Set(ids).size,384);
   assert.match(src,/\.\.\.expandedFormulas,\.\.\.advancedFormulas/);
   assert.match(src,/const advancedFormulas = Array\.isArray\(window\.PrincipiaAdvancedFormulaRows\)/);
   assert.match(src,/384 công thức/);
-  assert.equal(new Set(rows.map(row=>row[0])).size,123);
 });
