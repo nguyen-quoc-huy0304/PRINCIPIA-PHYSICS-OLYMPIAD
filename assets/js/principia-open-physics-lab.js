@@ -48,7 +48,9 @@ import experiments from '/vendor/bn-lab-simulations/src/experiments/index.js';
   function start(id) {
     stop();
     selectedId = byId.has(id) ? id : 'pendulum';
-    const canvas = root.querySelector('[data-canvas]');
+    const previousCanvas = root.querySelector('[data-canvas]');
+    const canvas = previousCanvas.cloneNode(false);
+    previousCanvas.replaceWith(canvas);
     const controls = root.querySelector('[data-controls]');
     const status = root.querySelector('[data-status]');
     const play = root.querySelector('[data-play]');
