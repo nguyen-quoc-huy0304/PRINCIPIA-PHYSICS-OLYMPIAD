@@ -44,7 +44,7 @@ jobs:
           EOF
       - name: Commit vendored source
         run: |
-          if git diff --quiet -- labs/physics-playground; then
+          if [ -z "$(git status --porcelain -- labs/physics-playground)" ]; then
             echo "Vendored source is already current."
             exit 0
           fi
