@@ -1,0 +1,55 @@
+name: Vendor Physics Playground
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vendor-physics-playground.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vendor-physics-playground
+  cancel-in-progress: false
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out PRINCIPIA
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch pinned upstream source
+        env:
+          UPSTREAM_REF: d04b4f99edc67f3eee0b0f6a760f332922b0cc81
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/dnoice/physics-playground.git /tmp/physics-playground
+          git -C /tmp/physics-playground checkout --detach "$UPSTREAM_REF"
+      - name: Copy application source and licenses
+        run: |
+          mkdir -p labs/physics-playground
+          cp -a /tmp/physics-playground/index.html /tmp/physics-playground/LICENSE /tmp/physics-playground/README.md /tmp/physics-playground/ARCHITECTURE.md /tmp/physics-playground/CHANGELOG.md /tmp/physics-playground/css /tmp/physics-playground/js /tmp/physics-playground/vendor labs/physics-playground/
+          cat > labs/physics-playground/ATTRIBUTION.md <<'EOF'
+          # Third-party attribution
+
+          Physics Playground by digiSpace Studio / Dennis 'dendogg' Smaltz.
+          Upstream: https://github.com/dnoice/physics-playground
+          Pinned upstream commit: d04b4f99edc67f3eee0b0f6a760f332922b0cc81
+          License: Apache License 2.0. The complete upstream license is preserved in LICENSE.
+          Third-party dependencies and licenses are listed in vendor/VENDOR.md.
+          PRINCIPIA loads this application on demand in an isolated iframe at /labs/physics-playground/index.html.
+          EOF
+      - name: Commit vendored source
+        run: |
+          if git diff --quiet -- labs/physics-playground; then
+            echo "Vendored source is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add labs/physics-playground
+          git commit -m "Vendor Physics Playground Apache-2.0 source"
+          git push origin HEAD:main

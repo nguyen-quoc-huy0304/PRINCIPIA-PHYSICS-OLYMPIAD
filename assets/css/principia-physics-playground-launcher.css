@@ -1,0 +1,9 @@
+.principia-physics-playground-launcher{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9000;border:1px solid #4bd5d0;border-radius:999px;padding:12px 16px;background:#101e2d;color:#eafcff;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 8px 28px #0005;cursor:pointer}
+.principia-physics-playground-launcher:focus-visible{outline:3px solid #f6c85f;outline-offset:3px}
+.principia-physics-playground-dialog{padding:0;border:1px solid #496174;border-radius:14px;width:min(96vw,1500px);height:min(94dvh,1000px);max-width:none;max-height:none;background:#07111d;color:#eef7ff;overflow:hidden}
+.principia-physics-playground-dialog::backdrop{background:#020812d9;backdrop-filter:blur(4px)}
+.principia-physics-playground-bar{height:48px;display:flex;align-items:center;gap:14px;padding:0 12px;background:#102033;font:13px system-ui,sans-serif}
+.principia-physics-playground-bar strong{margin-right:auto}
+.principia-physics-playground-bar a,.principia-physics-playground-bar button{color:inherit;background:transparent;border:1px solid #456075;border-radius:7px;padding:6px 10px;text-decoration:none}
+.principia-physics-playground-dialog iframe{display:block;width:100%;height:calc(100% - 48px);border:0;background:#07111d}
+@media(max-width:600px){.principia-physics-playground-launcher{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:10px;padding:10px 12px}.principia-physics-playground-dialog{width:100vw;height:100dvh;max-height:none;border-radius:0}.principia-physics-playground-bar{height:44px;gap:8px;font-size:11px}}
