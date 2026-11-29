@@ -22,3 +22,11 @@ test('MIT attribution and third-party notices are preserved', () => {
   assert.ok(fs.existsSync('vendor/bn-lab-simulations/LICENSE'));
   assert.ok(fs.existsSync('vendor/bn-lab-simulations/THIRD_PARTY_NOTICES.md'));
 });
+test('all vendored experiments resolve and expose runnable model factories', async () => {
+  const { experiments } = await import('../../vendor/bn-lab-simulations/src/experiments/index.js');
+  assert.equal(experiments.length, 40);
+  for (const experiment of experiments) {
+    assert.equal(typeof experiment.id, 'string');
+    assert.equal(typeof experiment.make, 'function');
+  }
+});
