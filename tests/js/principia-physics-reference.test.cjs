@@ -39,7 +39,7 @@ test('expanded physics formula catalog contains 153 unique, fully documented ent
 
 test('advanced formula supplement has 123 unique documented equations and is loaded first',()=>{
   const advanced=fs.readFileSync('assets/js/principia-advanced-formulas.js','utf8');
-  const match=advanced.match(/window\\.PrincipiaAdvancedFormulaRows = (\\[[\\s\\S]*\\]);/);
+  const match=advanced.match(/window\.PrincipiaAdvancedFormulaRows = (\[[\s\S]*\]);/);
   assert.ok(match,'advanced formula data is exported');
   const rows=JSON.parse(match[1]);
   assert.equal(rows.length,123);
@@ -55,10 +55,10 @@ test('advanced formula supplement has 123 unique documented equations and is loa
 
 test('complete formula catalog combines 108 base, 153 expanded and 123 advanced rows without duplicate IDs',()=>{
   const advanced=fs.readFileSync('assets/js/principia-advanced-formulas.js','utf8');
-  const advancedRows=JSON.parse(advanced.match(/window\\.PrincipiaAdvancedFormulaRows = (\\[[\\s\\S]*\\]);/)[1]);
+  const advancedRows=JSON.parse(advanced.match(/window\.PrincipiaAdvancedFormulaRows = (\[[\s\S]*\]);/)[1]);
   const groupBlock=src.slice(src.indexOf('const groups = ['),src.indexOf('const phenomena = ['));
-  const baseIds=[...groupBlock.matchAll(/\\['([a-z0-9-]+)','/g)].map(match=>match[1]);
-  const expandedMatch=src.match(/const expandedFormulaRows = (\\[[\\s\\S]*?\\]);\\n  const expandedFormulas/);
+  const baseIds=[...groupBlock.matchAll(/\['([a-z0-9-]+)','/g)].map(match=>match[1]);
+  const expandedMatch=src.match(/const expandedFormulaRows = (\[[\s\S]*?\]);\n  const expandedFormulas/);
   assert.ok(expandedMatch);
   const expandedRows=JSON.parse(expandedMatch[1]);
   const ids=[...baseIds,...expandedRows.map(row=>row[0]),...advancedRows.map(row=>row[0])];
