@@ -154,7 +154,7 @@
   const expandedFormulas = expandedFormulaRows.map(([id,group,groupName,name,equation,meaning,conditions]) => ({id,group,groupName,name,equation,meaning,conditions}));
   const advancedFormulas = Array.isArray(window.PrincipiaAdvancedFormulaRows) ? window.PrincipiaAdvancedFormulaRows.map(([id,group,groupName,name,equation,meaning,conditions]) => ({id,group,groupName,name,equation,meaning,conditions})) : [];
   const formulas=[...groups.flatMap(g=>g.items.map(([id,name,equation,meaning,conditions])=>({id,name,equation,meaning,conditions,group:g.id,groupName:g.name}))),...expandedFormulas,...advancedFormulas];
-  const normalizeSearchText=value=>String(value==null?'':value).toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d');
+  const normalizeSearchText=value=>String(value==null?'':value).toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function mount(){
     if(document.getElementById('ppr-launch'))return;
