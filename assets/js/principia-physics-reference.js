@@ -154,6 +154,7 @@
   const expandedFormulas = expandedFormulaRows.map(([id,group,groupName,name,equation,meaning,conditions]) => ({id,group,groupName,name,equation,meaning,conditions}));
   const advancedFormulas = Array.isArray(window.PrincipiaAdvancedFormulaRows) ? window.PrincipiaAdvancedFormulaRows.map(([id,group,groupName,name,equation,meaning,conditions]) => ({id,group,groupName,name,equation,meaning,conditions})) : [];
   const formulas=[...groups.flatMap(g=>g.items.map(([id,name,equation,meaning,conditions])=>({id,name,equation,meaning,conditions,group:g.id,groupName:g.name}))),...expandedFormulas,...advancedFormulas];
+  const normalizeSearchText=value=>String(value==null?'':value).toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d');
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function mount(){
     if(document.getElementById('ppr-launch'))return;
@@ -170,8 +171,8 @@
     root.addEventListener('keydown',e=>{if(e.key==='Escape'){root.hidden=true;document.body.classList.remove('ppr-open')}});
   }
   function render(){
-    const root=document.getElementById('ppr-root'),query=root.querySelector('[data-search]').value.trim().toLocaleLowerCase('vi'),group=root.querySelector('[data-group]').value,mode=root.querySelector('[data-mode][aria-pressed="true"]').dataset.mode;
-    const items=mode==='formula'?formulas.filter(x=>(group==='all'||x.group===group)&&[x.name,x.equation,x.meaning,x.conditions,x.groupName].join(' ').toLocaleLowerCase('vi').includes(query)):phenomena.filter(x=>(group==='all'||x.group===group)&&[x.name,x.label].join(' ').toLocaleLowerCase('vi').includes(query));
+    const root=document.getElementById('ppr-root'),query=normalizeSearchText(root.querySelector('[data-search]').value),group=root.querySelector('[data-group]').value,mode=root.querySelector('[data-mode][aria-pressed="true"]').dataset.mode;
+    const items=mode==='formula'?formulas.filter(x=>(group==='all'||x.group===group)&&normalizeSearchText([x.name,x.equation,x.meaning,x.conditions,x.groupName].join(' ')).includes(query)):phenomena.filter(x=>(group==='all'||x.group===group)&&normalizeSearchText([x.name,x.label].join(' ')).includes(query));
     root.querySelector('.ppr-count').textContent=items.length+' kết quả · '+(mode==='formula'?'công thức':'hiện tượng');
     const host=root.querySelector('.ppr-results');host.replaceChildren();
     if(!items.length){host.textContent='Không tìm thấy kết quả phù hợp.';return}
@@ -179,7 +180,7 @@
     items.forEach(item=>{const card=document.createElement('article');card.className='ppr-card';if(mode==='formula'){card.innerHTML='<small>'+escape(item.groupName)+'</small><h3>'+escape(item.name)+'</h3><div class="ppr-equation">'+escape(item.equation)+'</div><p>'+escape(item.meaning)+'</p><p class="ppr-condition"><b>Điều kiện:</b> '+escape(item.conditions)+'</p>'}else{const related=formulas.filter(x=>x.group===item.group).slice(0,3);card.innerHTML='<small>'+escape(item.label)+'</small><h3>'+escape(item.name)+'</h3><p>Hiện tượng thuộc chuyên đề '+escape(item.label)+'. Các công thức dưới đây là công cụ nền tảng để phân tích những hệ vật lý trong cùng chuyên đề; cần chọn mô hình cụ thể theo điều kiện thí nghiệm.</p><p class="ppr-condition"><b>Công thức tham khảo:</b> '+related.map(x=>escape(x.name)+' — '+escape(x.equation)).join(' · ')+'</p>'}fragment.append(card)});
     host.append(fragment);
   }
-  const api=Object.freeze({version:'1.2.0',formulas,phenomena,groups,search(query='',group='all',mode='formula'){const q=String(query).trim().toLocaleLowerCase('vi');const source=mode==='phenomenon'?phenomena:formulas;return source.filter(x=>(group==='all'||x.group===group)&&JSON.stringify(x).toLocaleLowerCase('vi').includes(q))}});
+  const api=Object.freeze({version:'1.2.0',formulas,phenomena,groups,search(query='',group='all',mode='formula'){const q=normalizeSearchText(query);const source=mode==='phenomenon'?phenomena:formulas;return source.filter(x=>(group==='all'||x.group===group)&&normalizeSearchText(JSON.stringify(x)).includes(q))}});
   window.PrincipiaPhysicsReference=api;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
