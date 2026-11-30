@@ -71,3 +71,23 @@ test('complete formula catalog combines 108 base, 153 expanded and 123 advanced 
   assert.match(src,/const advancedFormulas = Array\.isArray\(window\.PrincipiaAdvancedFormulaRows\)/);
   assert.match(src,/384 công thức/);
 });
+
+const vm=require('node:vm');
+function createReferenceApi(){
+  const context={window:null,document:{readyState:'loading',addEventListener(){}}};
+  context.window=context;
+  vm.runInNewContext(fs.readFileSync('assets/js/principia-advanced-formulas.js','utf8'),context);
+  vm.runInNewContext(src,context);
+  return context.PrincipiaPhysicsReference;
+}
+
+test('formula and phenomenon search support Vietnamese without diacritics and retain group filters',()=>{
+  const api=createReferenceApi();
+  const accented=api.search('con lắc','waves','formula').map(item=>item.id);
+  const unaccented=api.search('con lac','waves','formula').map(item=>item.id);
+  assert.deepEqual(unaccented,accented);
+  assert.ok(unaccented.includes('pendulum-period'));
+  const phenomenon=api.search('roi tu do','mechanics','phenomenon');
+  assert.ok(phenomenon.some(item=>item.name==='rơi tự do'));
+  assert.equal(api.search('con lac','optics','formula').length,0);
+});
