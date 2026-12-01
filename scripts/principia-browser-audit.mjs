@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { probeFirebaseAuthKey } from './principia-firebase-key-probe.mjs';
 
 const baseUrl = process.env.PRINCIPIA_URL || 'https://principia-physics-olympiad-pro.pages.dev';
 const outDir = path.resolve('artifacts/principia-browser-audit');
@@ -15,6 +16,13 @@ const report = {
 
 const browser = await chromium.launch({ headless: true });
 let hasFailure = false;
+report.firebaseAuthKeyProbe = await probeFirebaseAuthKey({
+  configPath: path.resolve('assets/js/app-part-03.js'),
+  continueUri: baseUrl
+});
+if (report.firebaseAuthKeyProbe.status === 'invalid-config' || report.firebaseAuthKeyProbe.status === 'invalid-key') {
+  hasFailure = true;
+}
 
 for (const device of [
   { name: 'desktop', viewport: { width: 1440, height: 1000 }, isMobile: false, hasTouch: false },
