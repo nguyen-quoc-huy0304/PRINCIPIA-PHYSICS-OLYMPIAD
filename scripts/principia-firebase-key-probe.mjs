@@ -5,9 +5,9 @@ const REQUEST_TIMEOUT_MS = 10000;
 
 export async function probeFirebaseAuthKey({ configPath, continueUri }) {
   const source = await fs.readFile(configPath, 'utf8');
-  const apiKey = source.match(/apiKey\\s*:\\s*["']([^"']+)["']/)?.[1];
+  const apiKey = source.match(/apiKey\s*:\s*["']([^"']+)["']/)?.[1];
 
-  if (!apiKey || !/^AIza[\\w-]{30,}$/.test(apiKey)) {
+  if (!apiKey || !/^AIza[\w-]{30,}$/.test(apiKey)) {
     return { status: 'invalid-config', message: 'Firebase Web API key is missing or malformed.' };
   }
 
@@ -16,7 +16,7 @@ export async function probeFirebaseAuthKey({ configPath, continueUri }) {
 
   try {
     const response = await fetch(
-      `${FIREBASE_AUTH_PROBE_URL}?key=${encodeURIComponent(apiKey)}`,
+      \`\${FIREBASE_AUTH_PROBE_URL}?key=\${encodeURIComponent(apiKey)}\`,
       {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
