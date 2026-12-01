@@ -39,6 +39,36 @@ fn topic(row: &Value) -> Result<String, AnalyticsError> {
     Ok(normalized.to_owned())
 }
 
+/// Validate canonical ISO calendar dates without adding a date dependency.
+fn valid_date(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    if bytes.len() != 10
+        || bytes[4] != b'-'
+        || bytes[7] != b'-'
+        || bytes[..4].iter().any(|byte| !byte.is_ascii_digit())
+        || bytes[5..7].iter().any(|byte| !byte.is_ascii_digit())
+        || bytes[8..10].iter().any(|byte| !byte.is_ascii_digit())
+    {
+        return false;
+    }
+    let year = u32::from(bytes[0] - b'0') * 1000
+        + u32::from(bytes[1] - b'0') * 100
+        + u32::from(bytes[2] - b'0') * 10
+        + u32::from(bytes[3] - b'0');
+    let month = u32::from(bytes[5] - b'0') * 10 + u32::from(bytes[6] - b'0');
+    let day = u32::from(bytes[8] - b'0') * 10 + u32::from(bytes[9] - b'0');
+    if year == 0 || month == 0 || month > 12 || day == 0 {
+        return false;
+    }
+    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let days = match month {
+        2 => if leap { 29 } else { 28 },
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    day <= days
+}
+
 /// Summarize already date-filtered attempts, sessions, errors and plan tasks.
 pub fn summarize(input: &Value) -> Result<Value, AnalyticsError> {
     let attempts = rows(input, "attempts")?;
@@ -46,7 +76,7 @@ pub fn summarize(input: &Value) -> Result<Value, AnalyticsError> {
     let errors = rows(input, "errors")?;
     let tasks = rows(input, "tasks")?;
     let today = input.get("today").and_then(Value::as_str).ok_or(AnalyticsError::InvalidInput)?;
-    if today.len() != 10 { return Err(AnalyticsError::InvalidInput); }
+    if !valid_date(today) { return Err(AnalyticsError::InvalidInput); }
 
     let mut total = 0u64;
     let mut correct = 0u64;
@@ -64,7 +94,7 @@ pub fn summarize(input: &Value) -> Result<Value, AnalyticsError> {
     for session in sessions {
         let seconds = number(session, "seconds").ok_or(AnalyticsError::InvalidSession)?;
         let date = session.get("date").and_then(Value::as_str).ok_or(AnalyticsError::InvalidSession)?;
-        if seconds == 0 || seconds > 86_400 || date.len() != 10 { return Err(AnalyticsError::InvalidSession); }
+        if seconds == 0 || seconds > 86_400 || !valid_date(date) { return Err(AnalyticsError::InvalidSession); }
         focus_seconds = focus_seconds.checked_add(seconds).ok_or(AnalyticsError::InvalidSession)?;
         active_days.insert(date);
     }
@@ -85,9 +115,12 @@ pub fn summarize(input: &Value) -> Result<Value, AnalyticsError> {
         let done = task.get("done").and_then(Value::as_bool).ok_or(AnalyticsError::InvalidTask)?;
         if !done {
             open_tasks += 1;
-            if let Some(due) = task.get("due").and_then(Value::as_str) {
-                if due.len() > 10 { return Err(AnalyticsError::InvalidTask); }
-                if !due.is_empty() && due < today { overdue += 1; }
+            if let Some(due_value) = task.get("due") {
+                let due = due_value.as_str().ok_or(AnalyticsError::InvalidTask)?;
+                if !due.is_empty() {
+                    if !valid_date(due) { return Err(AnalyticsError::InvalidTask); }
+                    if due < today { overdue += 1; }
+                }
             }
         }
     }
@@ -149,4 +182,39 @@ mod tests {
         let many = vec![json!({"total":1,"score":1}); MAX_ROWS + 1];
         assert_eq!(summarize(&json!({"today":"2026-11-26","attempts":many,"focusSessions":[],"errors":[],"tasks":[]})), Err(AnalyticsError::TooManyRows));
     }
+    #[test]
+    fn validates_iso_calendar_dates_and_leap_years() {
+        assert!(valid_date("2024-02-29"));
+        assert!(valid_date("2000-02-29"));
+        assert!(valid_date("2026-12-01"));
+        assert!(!valid_date("1900-02-29"));
+        assert!(!valid_date("2026-02-29"));
+        assert!(!valid_date("2026-04-31"));
+        assert!(!valid_date("2026-13-01"));
+        assert!(!valid_date("2026-00-10"));
+        assert!(!valid_date("2026-1-01"));
+        assert!(!valid_date("0000-01-01"));
+    }
+
+    #[test]
+    fn rejects_invalid_today_session_and_task_dates() {
+        assert_eq!(
+            summarize(&json!({"today":"2026-02-30","attempts":[],"focusSessions":[],"errors":[],"tasks":[]})),
+            Err(AnalyticsError::InvalidInput)
+        );
+        assert_eq!(
+            summarize(&json!({"today":"2026-12-01","attempts":[],"focusSessions":[{"seconds":60,"date":"2026-02-30"}],"errors":[],"tasks":[]})),
+            Err(AnalyticsError::InvalidSession)
+        );
+        assert_eq!(
+            summarize(&json!({"today":"2026-12-01","attempts":[],"focusSessions":[],"errors":[],"tasks":[{"done":false,"due":"2026-02-30"}]})),
+            Err(AnalyticsError::InvalidTask)
+        );
+        assert_eq!(
+            summarize(&json!({"today":"2026-12-01","attempts":[],"focusSessions":[],"errors":[],"tasks":[{"done":false,"due":42}]})),
+            Err(AnalyticsError::InvalidTask)
+        );
+    }
+
+
 }
