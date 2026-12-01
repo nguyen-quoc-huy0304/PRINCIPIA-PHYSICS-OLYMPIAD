@@ -16,7 +16,7 @@ export async function probeFirebaseAuthKey({ configPath, continueUri }) {
 
   try {
     const response = await fetch(
-      \`\${FIREBASE_AUTH_PROBE_URL}?key=\${encodeURIComponent(apiKey)}\`,
+      FIREBASE_AUTH_PROBE_URL + '?key=' + encodeURIComponent(apiKey),
       {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
