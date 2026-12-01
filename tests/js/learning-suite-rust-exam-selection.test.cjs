@@ -16,6 +16,7 @@ test('Olympic exam question and answer selection is owned by Rust', () => {
   assert.match(bridge, /selectExamQuestions:\(questions,count,seed\)=>compute\('selectExamQuestions'/);
   assert.match(wasm, /pub fn quiz_select_exam_json\(/);
   assert.match(rust, /pub fn select_exam_questions\(/);
+  assert.match(suite, /normalized\.some\(question=>!question\)/);
 });
 
 test('learning suite has no JavaScript exam answer shuffle fallback', () => {

@@ -266,8 +266,26 @@
   }catch(error){console.error('[PRINCIPIA] Rust spaced-repetition scheduling failed:',error);alert('Không thể xác minh lịch ôn tập bằng Rust/WASM. Thẻ chưa được cập nhật.');}
  }
  function skipReview(){reviewIndex++;reviewSide=false;reviewCard()}
- function savedExamDraft(){try{const raw=localStorage.getItem('principia_olympic_exam_draft_v1');if(!raw)return null;const d=JSON.parse(raw);return d&&Array.isArray(d.questions)&&d.questions.length&&d.answers&&Number.isFinite(d.end)&&d.end>Date.now()&&!d.submitted?d:null}catch(_){return null}}
- function saveExamDraft(){try{if(exam&&!exam.submitted)localStorage.setItem('principia_olympic_exam_draft_v1',JSON.stringify({...exam,submitting:false}))}catch(e){console.warn('[PRINCIPIA] Không thể lưu bản nháp bài thi',e)}}
+  function savedExamDraft(){
+   try{
+    const raw=localStorage.getItem('principia_olympic_exam_draft_v1');if(!raw)return null;
+    const draftCore=window.PrincipiaExamDrafts;
+    if(!draftCore||typeof draftCore.sanitizeDraft!=='function'){console.error('[PRINCIPIA] Olympic exam draft validator is unavailable');return null}
+    const draft=draftCore.sanitizeDraft(JSON.parse(raw),Date.now());
+    if(!draft){clearExamDraft();return null}
+    return draft;
+   }catch(error){console.warn('[PRINCIPIA] Invalid Olympic exam draft:',error);clearExamDraft();return null}
+  }
+  function saveExamDraft(){
+   try{
+    if(!exam||exam.submitted)return;
+    const draftCore=window.PrincipiaExamDrafts;
+    if(!draftCore||typeof draftCore.sanitizeDraft!=='function')throw new Error('Olympic exam draft validator is unavailable');
+    const draft=draftCore.sanitizeDraft({...exam,submitting:false},Date.now());
+    if(!draft){console.warn('[PRINCIPIA] Invalid Olympic exam draft; refusing to persist');clearExamDraft();return}
+    localStorage.setItem('principia_olympic_exam_draft_v1',JSON.stringify(draft));
+   }catch(error){console.warn('[PRINCIPIA] Không thể lưu bản nháp bài thi',error)}
+  }
  function clearExamDraft(){try{localStorage.removeItem('principia_olympic_exam_draft_v1')}catch(_){}}
  function resumeExamDraft(){const draft=savedExamDraft();if(!draft){clearExamDraft();examSetup();return}exam=Object.assign({marked:[],answers:{},submitted:false,startedAt:Date.now(),warned5:false,warned1:false},draft);examCurrentIndex=Math.max(0,Math.min(exam.questions.length-1,Number(exam.currentIndex)||0));examView='all';renderExam();startTimer()}
  function discardExamDraft(){if(!confirm('Xóa bản nháp bài thi đang lưu?'))return;clearExamDraft();examSetup()}
@@ -276,19 +294,21 @@
   const resume=draft?panel('Có bài thi chưa hoàn tất','<p>Bản nháp còn '+clock(draft.end-Date.now())+' · '+Object.keys(draft.answers||{}).length+'/'+draft.questions.length+' câu đã trả lời.</p>'+btn('Tiếp tục bài thi','principiaSuiteResumeExam()','primary')+btn('Xóa bản nháp','principiaSuiteDiscardExamDraft()')):'';
   open('Phòng luyện Olympic',resume+'<p>Đề lấy ngẫu nhiên từ ngân hàng Quiz và câu hỏi cuối bài học. Có thể chọn chủ đề trước khi thi.</p>'+panel('Thiết lập bài thi','<label>Chủ đề <select id="plsExamTopic" style="margin:8px;padding:8px;max-width:100%"><option value="all">Tất cả chủ đề ('+all.length+')</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' ('+all.filter(q=>q.topic===t).length+')</option>').join('')+'</select></label><br><label>Số câu <select id="plsExamCount" style="margin:8px;padding:8px"><option value="5">5 câu</option><option value="10" selected>10 câu</option><option value="20">20 câu</option><option value="all">Tất cả</option></select></label><label>Thời gian <select id="plsExamMinutes" style="margin:8px;padding:8px"><option value="10">10 phút</option><option value="20" selected>20 phút</option><option value="30">30 phút</option><option value="45">45 phút</option></select></label><p class="small muted">'+all.length+' câu hỏi · đáp án được đảo thứ tự ngẫu nhiên trong mỗi đề.</p>'+btn('Bắt đầu thi','principiaSuiteStartExam()','primary'))+btn('Quay lại','principiaSuiteHome()'));
  }
- async function selectRustExamQuestions(source,count){
+  async function selectRustExamQuestions(source,count){
   const engine=window.PrincipiaWasmPhysics;
   if(!engine||typeof engine.selectExamQuestions!=='function')throw new Error('Rust exam selection engine is unavailable');
   if(!globalThis.crypto?.getRandomValues)throw new Error('Secure random generator is unavailable');
   const random=new Uint32Array(2);globalThis.crypto.getRandomValues(random);
   const seed=(random[0]&0x1fffff)*0x100000000+random[1];
   const selected=await engine.selectExamQuestions(source,count,seed);
-  if(!Array.isArray(selected)||selected.length!==count||selected.some(question=>
-   !question||typeof question.q!=='string'||!Array.isArray(question.a)||question.a.length<2
-   ||question.a.length>16||!Number.isInteger(question.correct)||question.correct<0||question.correct>=question.a.length))
-   throw new TypeError('Rust returned an invalid Olympic exam question set');
-  return selected;
+  if(!Array.isArray(selected)||selected.length!==count)throw new TypeError('Rust returned an invalid Olympic exam question set');
+  const draftCore=window.PrincipiaExamDrafts;
+  if(!draftCore||typeof draftCore.sanitizeQuestion!=='function')throw new Error('Olympic exam draft validator is unavailable');
+  const normalized=selected.map(draftCore.sanitizeQuestion);
+  if(normalized.some(question=>!question))throw new TypeError('Rust returned an invalid Olympic exam question set');
+  return normalized;
  }
+
  async function startExam(){
   const all=pool();if(!all.length){open('Chưa có ngân hàng đề','<p>Hiện chưa tìm thấy câu hỏi hợp lệ trong Quiz hoặc bài học. Hãy thêm câu hỏi trước khi mở phòng luyện.</p>'+btn('Đóng','principiaSuiteHome()'));return}
   const topic=document.getElementById('plsExamTopic')?.value||'all',source=topic==='all'?all:all.filter(q=>q.topic===topic);
