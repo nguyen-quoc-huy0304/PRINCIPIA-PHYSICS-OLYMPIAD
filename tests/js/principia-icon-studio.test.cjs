@@ -5,21 +5,10 @@ const path = require('node:path');
 
 const read = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
 
-test('PRINCIPIA icon library is loaded after its registry and has dedicated controls', () => {
+test('icon studio and live icon registry stay inactive in the restored baseline', () => {
   const index = read('index.html');
-  const runtime = read('assets/js/principia-live-icons.js');
-  const studio = read('assets/js/principia-icon-studio.js');
-  const styles = read('assets/css/principia-icon-studio.css');
-
-  assert.match(index, /principia-icon-studio\.css/);
-  assert.ok(index.indexOf('principia-live-icons.js') < index.indexOf('principia-icon-studio.js'));
-  assert.match(studio, /Thư viện Icon/);
-  assert.match(studio, /type:'range'/);
-  assert.match(studio, /type:'color'/);
-  assert.match(studio, /Copy SVG/);
-  assert.match(runtime, /getSvg\(name\)/);
-  assert.match(runtime, /nav-default-icon/);
-  assert.match(styles, /data-pr-icons-off="true"/);
+  assert.doesNotMatch(index, /principia-icon-studio\.css/);
+  assert.doesNotMatch(index, /principia-(?:live-icons|icon-studio)\.js/);
 });
 
 test('custom image icons and PRINCIPIA brand assets are preserved', () => {
