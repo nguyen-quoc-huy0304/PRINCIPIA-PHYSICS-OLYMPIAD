@@ -49,15 +49,7 @@ test('all requested reference sources are listed with honest reuse notes', () =>
   assert.match(vault, /Số lượng là thống kê công bố trên trang nguồn, không phải số mẫu đã nhập/);
 });
 
-test('Animation Studio has isolated controls and respects reduced motion', () => {
+test('Animation Studio stays inactive in the restored baseline', () => {
   const index = read('index.html');
-  const script = read('assets/js/principia-animation-studio.js');
-  const styles = read('assets/css/principia-animation-studio.css');
-  assert.match(index, /principia-animation-studio\.css/);
-  assert.match(index, /principia-animation-studio\.js/);
-  assert.match(script, /data-pr-animation-studio/);
-  assert.match(script, /localStorage/);
-  assert.match(styles, /pr-animation-beam-off/);
-  assert.match(styles, /pr-animation-mascot-off/);
-  assert.match(styles, /prefers-reduced-motion/);
+  assert.doesNotMatch(index, /principia-animation-studio\.(?:css|js)/);
 });
