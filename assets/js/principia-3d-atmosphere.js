@@ -4,6 +4,7 @@
   const KEY='principia_3d_atmosphere_v1';
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
   const fine=window.matchMedia?.('(pointer:fine)').matches??false;
+  const mobile=window.matchMedia?.('(max-width:760px)').matches??false;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const defaults={enabled:true,scene:'cosmos',intensity:0.72};
   let settings=readSettings(),canvas,ctx,raf=0,last=0,width=0,height=0,dpr=1,stars=[],pointer={x:0,y:0};
@@ -33,11 +34,11 @@
     const status=panel.querySelector('[data-status]');if(status)panel.insertBefore(section,status);else panel.append(section);
   }
   function seedStars(){
-    const count=Math.round((width<700?42:105)*settings.intensity);
+    const count=Math.round((mobile?24:width<700?42:105)*settings.intensity);
     stars=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,z:Math.random(),r:Math.random()*1.5+.25,phase:Math.random()*Math.PI*2}));
   }
   function resize(){
-    if(!canvas)return;width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,width<700?.85:1);
+    if(!canvas)return;width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,mobile?.55:width<700?.75:1);
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);seedStars();draw(performance.now(),true);
   }
@@ -239,7 +240,7 @@
     if(!staticFrame)last=t;
     ctx.clearRect(0,0,width,height);
     if(settings.enabled){if(settings.scene==='cosmos')drawCosmos(t);else if(settings.scene==='aurora')drawAurora(t);else if(settings.scene==='grid')drawGrid(t);else if(settings.scene==='vortex')drawVortex(t);else if(settings.scene==='tunnel')drawTunnel(t);else if(settings.scene==='particles')drawParticles(t);else if(settings.scene==='waves')drawWaves(t);else if(settings.scene==='planet')drawPlanet(t);else if(settings.scene==='moon')drawMoon(t);else if(settings.scene==='crystal')drawCrystal(t);else if(settings.scene==='stardust')drawStardust(t);else if(settings.scene==='horizon')drawHorizon(t);else if(settings.scene==='galaxy')drawGalaxy(t);else if(settings.scene==='rings')drawRings(t);else if(settings.scene==='fluid')drawFluid(t);else if(settings.scene==='matrix')drawMatrix(t);else if(settings.scene==='lava')drawLava(t);else if(settings.scene==='topography')drawTopography(t);else if(settings.scene==='city')drawCity(t);else drawNebula(t)}
-    if(!staticFrame&&settings.enabled&&!reduced&&!document.hidden)raf=requestAnimationFrame(draw);
+    if(!staticFrame&&settings.enabled&&!reduced&&!document.hidden&&!mobile)raf=requestAnimationFrame(draw);
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
   function apply(){
@@ -247,7 +248,7 @@
     last=0;
     document.documentElement.classList.toggle('pr-3d-background-on',settings.enabled);
     document.documentElement.dataset.pr3dScene=settings.scene;
-    stop();if(settings.enabled&&!reduced&&!document.hidden)raf=requestAnimationFrame(draw);else draw(performance.now(),true);
+    stop();if(settings.enabled&&!reduced&&!document.hidden&&!mobile)raf=requestAnimationFrame(draw);else draw(performance.now(),true);
   }
   function init(){
     canvas=document.createElement('canvas');canvas.id='principia3DAtmosphere';canvas.setAttribute('aria-hidden','true');
