@@ -1,3 +1,4 @@
+(function () {
 "use strict";
 
 const MAX_TEXT = 120;
@@ -75,3 +76,5 @@ function round(value) { return Math.round((value + Number.EPSILON) * 100) / 100;
 const api = Object.freeze({ buildPlan, validateBusinessModel });
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.PrincipiaBusinessPlanner = api;
+
+})();
