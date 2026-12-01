@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: principia-live-browser-audit
+  group: principia-live-smoke
   cancel-in-progress: true
 
 jobs:
