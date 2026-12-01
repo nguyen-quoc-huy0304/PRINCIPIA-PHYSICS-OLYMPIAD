@@ -18,19 +18,9 @@ test('icon manager exposes safe per-slot overrides and persists them', () => {
   assert.match(css, /\.pr-icon-slot-row/);
 });
 
-test('motion library only changes effects on existing elements', () => {
+test('motion library stays inactive in the restored baseline', () => {
   const index = read('index.html');
-  const script = read('assets/js/principia-motion-library.js');
-  const css = read('assets/css/principia-motion-library.css');
-  assert.match(index, /principia-motion-library\.css/);
-  assert.match(index, /principia-motion-library\.js/);
-  assert.match(script, /const GROUPS=/);
-  assert.match(script, /data-pr-motion-kind/);
-  assert.match(script, /EXCLUDED='#proSiteEditorPanel/);
-  assert.match(script, /localStorage/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /data-pr-motion-effect="press"/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(index, /principia-motion-library\.(?:css|js)/);
 });
 
 test('existing PRINCIPIA logo and application mount point remain unchanged', () => {
