@@ -46,8 +46,8 @@ for (const device of [
 
   let navigationError = null;
   try {
-    await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(12000);
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(5000);
   } catch (error) {
     navigationError = error.stack || error.message;
     hasFailure = true;
@@ -94,13 +94,17 @@ for (const device of [
       if (typeof window.principiaLaunchGame !== 'function') {
         return { available: false, reason: 'principiaLaunchGame is not loaded' };
       }
-      await window.principiaLaunchGame();
+      const launchResult = await Promise.race([
+        Promise.resolve().then(() => window.principiaLaunchGame()).then(() => ({ completed: true })),
+        new Promise(resolve => setTimeout(() => resolve({ completed: false, reason: 'game launch timed out after 8s' }), 8000))
+      ]);
       const saved = JSON.parse(localStorage.getItem('principia_game_physics_v1') || '{}');
       const lastShot = Array.isArray(saved.history) ? saved.history.at(-1) : null;
       const wasmResource = performance.getEntriesByType('resource')
         .find(entry => entry.name.includes('/assets/wasm/pkg/principia_core_bg.wasm'));
       return {
         available: true,
+        launchResult,
         backend: lastShot?.backend || null,
         score: lastShot?.points ?? null,
         rangeM: lastShot?.rangeM ?? null,
