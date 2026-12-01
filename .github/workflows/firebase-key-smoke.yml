@@ -1,0 +1,31 @@
+name: PRINCIPIA Firebase Auth key check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assets/js/app-part-03.js'
+      - 'scripts/principia-firebase-key-probe.mjs'
+      - 'scripts/run-firebase-key-probe.mjs'
+      - '.github/workflows/firebase-key-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firebase-key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Verify Firebase Authentication API key without creating an account
+        run: node scripts/run-firebase-key-probe.mjs
