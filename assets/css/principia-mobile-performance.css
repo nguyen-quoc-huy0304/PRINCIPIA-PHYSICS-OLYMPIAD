@@ -1,0 +1,25 @@
+/* PRINCIPIA mobile performance guard: preserve layout and interactions, reduce expensive paint effects. */
+@media (max-width: 760px) {
+  #app .card,
+  #app .panel,
+  #app .feature-card,
+  #app .section-card,
+  #app [class*="glass"],
+  #app [class*="Glass"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  #app canvas:not([data-essential-simulation]) {
+    max-width: 100%;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  #app .card,
+  #app .panel,
+  #app .feature-card,
+  #app .section-card {
+    animation-duration: .01ms !important;
+    transition-duration: .12s !important;
+  }
+}
