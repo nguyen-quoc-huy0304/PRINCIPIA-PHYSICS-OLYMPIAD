@@ -1,3 +1,4 @@
+// Production smoke check: intentionally avoids launching heavy app modules.
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
