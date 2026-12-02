@@ -50,7 +50,7 @@
     const answers = sanitizeAnswers(value.answers, questions);
     if (!answers) return null;
     const startedAt = value.startedAt, end = value.end, currentTime = Number(now);
-    if (typeof startedAt !== 'number' || typeof end !== 'number' || !Number.isFinite(startedAt) || !Number.isFinite(end) || !Number.isFinite(currentTime) || startedAt <= 0 || end <= currentTime || end <= startedAt || end - startedAt > MAX_DURATION_MS) return null;
+    if (typeof startedAt !== 'number' || typeof end !== 'number' || !Number.isFinite(startedAt) || !Number.isFinite(end) || !Number.isFinite(currentTime) || startedAt <= 0 || end <= startedAt || end - startedAt > MAX_DURATION_MS) return null;
     const currentIndex = Number.isInteger(value.currentIndex) ? Math.min(questions.length - 1, Math.max(0, value.currentIndex)) : 0;
     return { questions, answers, marked: sanitizeMarks(value.marked, questions), end, startedAt, submitted: false, submitting: false, topic: boundedText(value.topic, 200, 'Luyện Olympic'), warned5: value.warned5 === true, warned1: value.warned1 === true, currentIndex };
   }
