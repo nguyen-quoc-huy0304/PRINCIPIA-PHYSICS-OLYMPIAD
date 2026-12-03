@@ -395,7 +395,7 @@
   if(exam!==currentExam)return;
   currentExam.submitted=true;stopTimer();markStudyDay();
   const finishedAt=Date.now(),durationSeconds=Math.max(0,Math.round((finishedAt-(currentExam.startedAt||finishedAt))/1000));
-  const attempt={date:new Date(finishedAt).toISOString(),score,total:qs.length,percent:Math.round(score/qs.length*100),mode:'olympic',durationSeconds,engine:gradingEngine};
+  const attempt={date:new Date(finishedAt).toISOString(),score,total:qs.length,percent:Math.round(score/qs.length*100),topic:String(currentExam.topic||'Luyện Olympic').slice(0,200),mode:'olympic',durationSeconds,engine:gradingEngine};
   state.attempts.push(attempt);
   qs.forEach((question,index)=>{if(currentExam.answers[index]!==question.correct){state.errors.unshift({title:question.q,body:'Bạn chọn: '+(question.a[currentExam.answers[index]]||'Chưa trả lời')+'\\nĐáp án đúng: '+question.a[question.correct]+'\\nNguồn: '+question.path,date:new Date().toISOString()})}});
   if(state.errors.length>300)state.errors=state.errors.slice(0,300);
