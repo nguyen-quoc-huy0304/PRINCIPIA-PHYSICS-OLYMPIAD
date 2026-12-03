@@ -22,3 +22,6 @@ test('Daily learning challenge grading uses Rust and prevents duplicate submissi
   assert.match(source, /d\.submitting=false/);
   assert.match(source, /Rust daily challenge grading failed/);
 });
+test('Olympic attempt history preserves the selected topic for filtering and analytics', () => {
+  assert.match(source, /const attempt=\{date:new Date\(finishedAt\)\.toISOString\(\),score,total:qs\.length,percent:Math\.round\(score\/qs\.length\*100\),topic:String\(currentExam\.topic\|\|'Luyện Olympic'\),mode:'olympic'/);
+});
