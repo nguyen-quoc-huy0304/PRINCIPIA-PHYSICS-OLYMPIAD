@@ -130,9 +130,11 @@ pub fn random_event(roll: f64, already_triggered: bool) -> Result<Value, Gamever
 
 pub fn complete_daily_quest(id: &str, done: &[String], material_roll: f64) -> Result<Value, GameverseError> {
     if !matches!(id, "study" | "solve" | "teach" | "explore") { return Err(GameverseError::UnknownDailyQuest); }
-    if done.len() > 100 || done.iter().any(|item| item.len() > 64) {
+    if done.len() > 100 || done.iter().any(|item| item.is_empty() || item.len() > 64) {
         return Err(GameverseError::InvalidInventory);
     }
+    let unique_done: std::collections::HashSet<&str> = done.iter().map(String::as_str).collect();
+    if unique_done.len() != done.len() { return Err(GameverseError::InvalidInventory); }
     if done.iter().any(|item| item == id) { return Err(GameverseError::AlreadyClaimed); }
     if !material_roll.is_finite() || !(0.0..1.0).contains(&material_roll) {
         return Err(GameverseError::InvalidRandomInput);
@@ -296,6 +298,16 @@ mod tests {
         assert!(complete_daily_quest("study", &done, 0.5).is_err());
         assert!(complete_daily_quest("unknown", &done, 0.5).is_err());
         assert!(complete_daily_quest("solve", &done, 1.0).is_err());
+        let duplicate_history = vec!["study".to_owned(), "study".to_owned()];
+        assert_eq!(
+            complete_daily_quest("solve", &duplicate_history, 0.5).unwrap_err(),
+            GameverseError::InvalidInventory
+        );
+        let empty_history = vec![String::new()];
+        assert_eq!(
+            complete_daily_quest("solve", &empty_history, 0.5).unwrap_err(),
+            GameverseError::InvalidInventory
+        );
     }
 
     #[test]
