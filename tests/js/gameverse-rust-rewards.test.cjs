@@ -109,4 +109,9 @@ test('Gameverse season pass level and progress are calculated by Rust',()=>{
  assert.match(rust,/pub fn season_progress\(season_xp: u64\)/);
  assert.match(wasm,/gameverse_season_progress_json/);
  assert.match(bridge,/gameverseSeasonProgress:seasonXp=>compute\('gameverseSeasonProgress'/);
+});\n
+test('Gameverse daily quest history rejects duplicate and empty entries',()=>{
+ assert.match(rust,/unique_done\.len\(\) != done\.len\(\)/);
+ assert.match(rust,/item\.is_empty\(\) \|\| item\.len\(\) > 64/);
+ assert.match(rust,/GameverseError::InvalidInventory/);
 });
